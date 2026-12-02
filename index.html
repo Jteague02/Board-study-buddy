@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Promotion board study drill: flashcards, check-ins, a study partner and a mock board.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Board Prep Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single-column field notebook — topic roster on home, one card at a time while drilling */
+:root{
+  --bg:#ECEEE7; --surface:#F8F9F4; --ink:#1C2119; --muted:#5E6656; --line:#D3D7C9;
+  --od:#4A5A2B; --od-ink:#F4F6EC; --brass:#9C7A28; --brass-soft:#EFE5C8;
+  --good:#2F7A45; --good-soft:#DCEEDD; --bad:#A63A2C; --bad-soft:#F5DDD7;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131611; --surface:#1C2019; --ink:#E6E9DD; --muted:#9BA38F; --line:#2E3429;
+  --od:#93A865; --od-ink:#141710; --brass:#D2AE55; --brass-soft:#3A3220;
+  --good:#6CC285; --good-soft:#1E3324; --bad:#E58273; --bad-soft:#3C211C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131611; --surface:#1C2019; --ink:#E6E9DD; --muted:#9BA38F; --line:#2E3429;
+  --od:#93A865; --od-ink:#141710; --brass:#D2AE55; --brass-soft:#3A3220;
+  --good:#6CC285; --good-soft:#1E3324; --bad:#E58273; --bad-soft:#3C211C; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:2.6rem;text-transform:uppercase}
+h2{font-size:1.6rem;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.reg{font-family:var(--mono);font-size:.75rem;color:var(--brass);letter-spacing:.04em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.btn{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:12px 18px;border-radius:6px;background:var(--od);color:var(--od-ink);min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.good{background:var(--good);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stat{background:var(--surface);padding:10px 12px}
+.stat b{display:block;font-family:var(--display);font-size:1.8rem;font-variant-numeric:tabular-nums;line-height:1}
+.stat span{font-size:.78rem;color:var(--muted)}
+.tip{background:var(--brass-soft);border-left:4px solid var(--brass);padding:12px 14px;border-radius:0 6px 6px 0;font-size:.92rem}
+.tip strong{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:1rem}
+.topics{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.topic{display:grid;grid-template-columns:2.4rem 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.topic:hover{background:var(--surface)}
+.topic .num{font-family:var(--display);font-size:1.5rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.topic .name{font-weight:600;line-height:1.25;min-width:0}
+.bar{height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--od);border-radius:3px}
+.pct{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.card .q{font-size:1.25rem;font-weight:600;line-height:1.35}
+.card .a{border-top:2px dashed var(--line);padding-top:14px;font-size:1.08rem}
+.verify{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;background:var(--brass-soft);color:var(--brass);padding:2px 7px;border-radius:3px;text-transform:uppercase}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.track{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--brass);transition:width .3s}
+.back{font-family:var(--mono);font-size:.8rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;padding:14px;border-radius:6px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);line-height:1.4;display:grid;grid-template-columns:1.6rem 1fr;gap:8px}
+.opt .k{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--muted)}
+.opt.right{background:var(--good-soft);box-shadow:inset 0 0 0 2px var(--good)}
+.opt.wrong{background:var(--bad-soft);box-shadow:inset 0 0 0 2px var(--bad)}
+.opt:disabled{cursor:default}
+.checkin-banner{display:flex;align-items:center;gap:10px;background:var(--od);color:var(--od-ink);padding:10px 14px;border-radius:6px;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem}
+.feedback{font-size:.95rem;padding:10px 12px;border-radius:6px}
+.feedback.ok{background:var(--good-soft);color:var(--good)}
+.feedback.no{background:var(--bad-soft);color:var(--bad)}
+.score{font-family:var(--display);font-size:4rem;line-height:1;font-variant-numeric:tabular-nums}
+.missed{display:flex;flex-direction:column;gap:10px}
+.missed div{background:var(--surface);border-left:4px solid var(--bad);padding:10px 12px;border-radius:0 6px 6px 0;font-size:.93rem}
+.missed b{display:block;margin-bottom:2px}
+.points{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;padding:10px 6px;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:1rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.small{font-size:.85rem;color:var(--muted)}
+.resume{display:flex;flex-direction:column;gap:12px;background:var(--brass-soft);border:1.5px solid var(--brass);border-radius:8px;padding:14px 16px}
+.resume b{font-size:1.05rem}
+.edbar{display:flex;gap:10px;flex-wrap:wrap}
+.edbar>*{flex:1 1 180px;min-width:0}
+.edbar input,.edcard textarea,.tip textarea{font:inherit;font-size:1rem;padding:12px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.edlist{display:flex;flex-direction:column;gap:8px}
+.edcard{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0;overflow-wrap:anywhere}
+button.edcard:hover{border-color:var(--od)}
+.edcard.editing{gap:8px;border:1.5px solid var(--od)}
+.edcard.removed{opacity:.75}
+.edcard .chip{font-size:.75rem;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.btn.danger{color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.tpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.tp{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:6px;background:var(--surface);border:1.5px solid var(--line);cursor:pointer;font-weight:500;line-height:1.25;min-width:0}
+.tp:has(input:checked){border-color:var(--od);background:var(--brass-soft)}
+.tp input{width:20px;height:20px;accent-color:var(--od);margin:0}
+.tp span{min-width:0}
+.errbar{background:var(--bad);color:#fff;padding:12px max(16px,env(safe-area-inset-left,0px));font-weight:600;font-size:.95rem}
+.partner-cta{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1.5px solid var(--od);border-radius:8px;padding:16px}
+.partner-cta>div{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.setopts{display:flex;flex-direction:column;gap:8px}
+select{font:inherit;padding:12px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;padding:6px 0}
+.check input{width:20px;height:20px;accent-color:var(--od)}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:200px}
+.bub{max-width:90%;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.bub .who{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bub .txt{white-space:pre-wrap;line-height:1.45}
+.bub.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-top-left-radius:2px}
+.bub.them .txt{font-size:1.06rem;font-weight:500}
+.bub.me{align-self:flex-end;background:var(--od);color:var(--od-ink);border-top-right-radius:2px}
+.bub.me .who{color:var(--od-ink);opacity:.75}
+.bub.note{align-self:center;background:none;padding:2px 8px;font-size:.85rem;color:var(--muted);font-style:italic;text-align:center}
+.bub.fb{align-self:stretch;max-width:100%;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line)}
+.bub.fb.correct{border-left-color:var(--good)}.bub.fb.partial{border-left-color:var(--brass)}.bub.fb.incorrect{border-left-color:var(--bad)}
+.bub.fb.ref{background:var(--brass-soft);border-color:transparent;border-left-color:var(--brass)}
+.chip{display:inline-block;font-family:var(--display);font-weight:700;font-size:.95rem;letter-spacing:.06em;padding:2px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
+.chip.correct{background:var(--good-soft);color:var(--good)}.chip.partial{background:var(--brass-soft);color:var(--brass)}.chip.incorrect{background:var(--bad-soft);color:var(--bad)}
+.dots{display:flex;gap:5px;padding:6px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.composer{position:sticky;bottom:0;background:var(--bg);display:flex;flex-direction:column;gap:10px;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.composer textarea{font:inherit;font-size:1rem;width:100%;padding:12px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+.composer textarea:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+.composer textarea:disabled{opacity:.6}
+.debrief{display:flex;flex-direction:column;gap:10px}
+.debrief .bub{gap:6px}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.6}}
+@media (max-width:600px){
+  .composer{position:static;border-top:0;padding-block:4px 8px;gap:8px}
+  .composer textarea{min-height:0;height:4.2em;padding:10px}
+  .composer .row{flex-wrap:nowrap;gap:6px}
+  .composer .row>.btn{flex:1 1 0;min-width:0;font-size:.95rem;padding:8px 6px;min-height:44px;letter-spacing:.03em;line-height:1.1}
+  .bub{max-width:96%}
+  .bub.them .txt{font-size:1rem}
+}
+.typebox{display:flex;flex-direction:column;gap:10px;background:var(--bad-soft);border-radius:8px;padding:14px}
+.typebox textarea{font:inherit;font-size:1rem;width:100%;padding:12px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+.typebox textarea:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+.typemeter{display:flex;align-items:center;gap:10px}
+.typemeter .track i{background:var(--good)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.regtable{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.regrow{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.regrow>span{min-width:0}
+.regnum{font-family:var(--mono);font-size:.85rem;color:var(--brass);font-weight:500}
+@media (max-width:420px){.regrow{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.aiopts{grid-template-columns:1fr}
+.aifields{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.aifields input{font:inherit;font-size:1rem;padding:12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.aifields input:focus-visible,.tp input:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+a{color:var(--od);text-underline-offset:3px}
+.feedback:not(.ok):not(.no){background:var(--surface);color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const REGS=[
+["AR 601-280","Army Retention Program","the Army Retention Program"],
+["AR 600-8-22","Military Awards","awards and decorations"],
+["AR 600-52","Sexual Harassment/Assault Response and Prevention (SHARP) Program","SHARP"],
+["AR 600-85","The Army Substance Abuse Program","ASAP"],
+["AR 600-9","The Army Body Composition Program","ABCP (now updated by Army Directive 2026-13)"],
+["AR 600-8-19","Enlisted Promotions and Reductions","enlisted promotions and demotions"],
+["FM 7-22","Holistic Health and Fitness","PRT and H2F"],
+["AR 608-1","Army Community Service","Army Community Service (ACS)"],
+["AR 608-18","The Army Family Advocacy Program","the Family Advocacy Program (FAP)"],
+["AR 600-8-2","Suspension of Favorable Personnel Actions (Flag)","flags"],
+["AR 600-92","Army Suicide Prevention Program","suicide prevention"],
+["AR 27-10","Military Justice","military justice and Article 15s"],
+["AR 385-10","The Army Safety Program","the Army Safety Program"],
+["ATP 6-22.1","The Counseling Process","counseling"],
+["AR 600-8-8","The Total Army Sponsorship Program","sponsorship"],
+["AR 381-12","Threat Awareness and Reporting Program (TARP)","TARP"],
+["TC 7-22.7","The Noncommissioned Officer Guide","the NCO Guide"],
+["ADP 6-22","Army Leadership and the Profession","Army leadership doctrine"],
+["FM 7-0","Training","training management"],
+["AR 350-1","Army Training and Leader Development","Army training and leader development policy"],
+["AR 670-1","Wear and Appearance of Army Uniforms and Insignia","wear and appearance of the uniform"],
+["DA PAM 670-1","Guide to the Wear and Appearance of Army Uniforms and Insignia","the how-to guide that supplements AR 670-1"],
+["AR 623-3","Evaluation Reporting System","NCOERs and OERs"],
+["AR 600-20","Army Command Policy","command policy and MEO (Chapter 6)"]
+];
+const isRegNum=s=>/^(AR|FM|ATP|TC|ADP|DA PAM) /.test(s);
+const TOPICS=[
+{id:"regs",n:"REG",name:"Regulations: Numbers and Titles",reg:"Every reg in your guide"},
+{id:"coc",n:"CoC",name:"Chain of Command",reg:"Your unit chain"},
+{id:"unit",n:"782",name:"Unit History",reg:"782D FY25 Grey Book"},
+{id:"ret",n:1,name:"Army Retention Program",reg:"AR 601-280"},
+{id:"awd",n:2,name:"Awards and Decorations",reg:"AR 600-8-22"},
+{id:"sharp",n:3,name:"SHARP",reg:"AR 600-52"},
+{id:"asap",n:4,name:"Army Substance Abuse Program",reg:"AR 600-85"},
+{id:"abcp",n:5,name:"Army Body Composition Program",reg:"AR 600-9 · AD 2026-13"},
+{id:"promo",n:6,name:"Promotions and Demotions",reg:"AR 600-8-19"},
+{id:"prt",n:7,name:"PRT, AFT and H2F",reg:"FM 7-22"},
+{id:"fam",n:8,name:"Family Support",reg:"AR 608-1 · AR 608-18"},
+{id:"flag",n:9,name:"Flags",reg:"AR 600-8-2"},
+{id:"sp",n:10,name:"Suicide Prevention",reg:"AR 600-92"},
+{id:"ucmj",n:11,name:"Military Justice (UCMJ)",reg:"UCMJ · AR 27-10"},
+{id:"safe",n:12,name:"Army Safety Program",reg:"AR 385-10"},
+{id:"cns",n:13,name:"Counseling",reg:"ATP 6-22.1"},
+{id:"spon",n:14,name:"Sponsorship",reg:"AR 600-8-8"},
+{id:"tarp",n:15,name:"TARP",reg:"AR 381-12"},
+{id:"nco",n:16,name:"The NCO Guide",reg:"TC 7-22.7"},
+{id:"trn",n:17,name:"Training",reg:"FM 7-0"},
+{id:"unif",n:18,name:"Wear and Appearance",reg:"AR 670-1 · DA PAM 670-1"},
+{id:"ncoer",n:19,name:"NCOER",reg:"AR 623-3"},
+{id:"meo",n:20,name:"Military Equal Opportunity",reg:"AR 600-20 (Ch. 6)"}
+];
+// [question, answer, verifyFlag]
+const C={
+unit:[
+["When was DET TX activated?","October 2014."],
+["When was the 782nd MI Battalion first activated?","Officially activated on 7 June 2013. Operations began earlier, with the activation of Bravo Company on 4 April 2013."],
+["When was the 780th MI Brigade first activated?","1 October 2011."],
+["Where is the 782nd MI Battalion located, and what brigade is it under?","Fort Gordon, Georgia, under the 780th Military Intelligence Brigade."],
+["What does the 782nd MI Battalion do?","It conducts full-spectrum cyberspace operations in support of U.S. Cyber Command and Army Cyber Command (ARCYBER)."],
+["What command is the 780th MI Brigade under?","U.S. Army Intelligence and Security Command (INSCOM)."],
+["What is the 780th MI Brigade's mission?","To provide cyberspace operations capabilities to support Army and joint missions, including offensive and defensive cyberspace operations."],
+["What is the 782nd's nickname?","Cyber Legion."],
+["What is the 782nd's motto?","Silent Victory."],
+["What is the symbolism behind the unit's Distinctive Unit Insignia (DUI)?","Oriental Blue and Silver Gray are the MI Corps colors. The Roman legionary shield conveys the nickname “Cyber Legion.” The arching lightning bolts stand for electromagnetic and cyberspace operations. The red spears denote offensive maneuvers and victories in “Red Space.” The blue disc conveys worldwide scope and global power projection. The arrow, lightning bolt and key mean readiness, cyber warfare, and secrecy (the motto “Silent Victory”). The seven rivets, figure-eight bolts, and two spearheads stand for 782d."],
+["On the DUI, what do Oriental Blue and Silver Gray represent?","They are the traditional colors of the Military Intelligence Corps."],
+["On the DUI, what does the shape of the shield represent?","It recalls the shields of Roman legionaries and conveys the battalion's nickname, “Cyber Legion.”"],
+["On the DUI, what do the arching lightning bolts signify?","Electromagnetic and cyberspace operations, the mission of the battalion."],
+["On the DUI, what do the spears mean, and why are they red?","They denote offensive maneuvers. They are red for victories in “Red Space,” the parts of cyberspace controlled by adversaries."],
+["On the DUI, what does the blue disc convey?","The unit's worldwide scope and global power projection."],
+["On the DUI, what do the arrow, the lightning bolt and the key mean?","The arrow indicates readiness, the lightning bolt implies cyber warfare, and the key suggests secrecy and alludes to the motto, “Silent Victory.”"],
+["How does the DUI show the battalion's number, 782d?","The seven rivets on the border, the figure-eight shape of the arched lightning bolts, and the two spearheads."]
+],
+regs:REGS.flatMap(([n,t,c])=>[[`What is the title of ${n}?`,t],[`What regulation covers ${c}?`,n]]),
+coc:[
+["Who is the Commander in Chief?","President Donald J. Trump"],
+["Who is the Secretary of War?","Pete Hegseth"],
+["Who is the Secretary of the Army?","Adam Telle"],
+["Who is the Chairman of the Joint Chiefs of Staff?","General Dan Caine"],
+["Who is the Chief of Staff of the Army?","General Christopher LaNeve"],
+["Who is the Sergeant Major of the Army?","SMA Michael Weimer"],
+["Who is the INSCOM Commander?","MG Rhett Cox"],
+["Who is the INSCOM CSM?","CSM Anthony “Tony” Rangel"],
+["Who is the 780th MI BDE Commander?","COL Benjamin H. Klimkowski"],
+["Who is the 780th MI BDE CSM?","CSM Joseph P. Daniel"],
+["Who is the 782nd MI BN Commander?","LTC Matthew Hutchison"],
+["Who is the 782nd MI BN CSM?","CSM Jamie Stargell"],
+["Who is the DT TX Commander?","LTC Joshua L. Nikes"],
+["Who is the DT TX 1SG?","1SG Justin Kersteter"],
+["Who is the 782nd Career Counselor?","SSG Sellers"],
+["Who are the DET MEO reps?","SSG Brown and SSG Castillo"],
+["Who are the 780th EOAs?","SFC Bradshaw and SFC Lakey"]
+],
+ret:[
+["What regulation covers the Army Retention Program?","AR 601-280"],
+["What is the purpose of the Army Retention Program?","Advises Soldiers on reenlistment eligibility and options; retains qualified Soldiers in needed MOSs."],
+["What are the Retention Control Points (RCP)?","PVT–PFC: 5 yrs · SPC: 8 yrs · SPC(P)/CPL: 10 yrs · SGT: 14 yrs · SSG: 20 yrs"],
+["What is the RCP for a SGT?","14 years"],
+["What is the RCP for a SSG?","20 years"],
+["Is retention counseling mandatory?","Yes, at career milestones and before ETS."],
+["How does retention support force readiness?","By keeping the right Soldiers in the right MOSs and reducing personnel gaps."],
+["What is the minimum contractual obligation when reenlisting for an option requiring service obligation?","Typically 3–6 years, depending on the reenlistment option and bonus eligibility."],
+["What is the Total Army Retention Program?","A comprehensive system that includes Regular Army, Reserve Component transitions, and career counseling responsibilities."],
+["What is the retention mission?","The number of eligible Soldiers a unit is expected to reenlist."],
+["What is a Career Counselor’s primary responsibility?","To advise commanders and Soldiers on reenlistment, transition options, and career development."],
+["Can a Soldier reenlist for an overseas assignment?","Yes, through options such as Option 4 (Station of Choice)."],
+["What is MOS conversion reenlistment?","A reenlistment option allowing Soldiers to retrain into a shortage MOS."],
+["What determines SRB eligibility?","Current MOS, rank, years of service, reenlistment option, and a valid Bonus Control Number (BCN)."],
+["What is the effective date of reenlistment?","The day following the Soldier’s current ETS, or the date of reenlistment if done early."],
+["What is Option 1 (Regular Reenlistment Option)?","Reenlist with no specific assignment or training guaranteed: “needs of the Army.” It can be modified or withdrawn if mission requirements dictate."],
+["What is the Tier system for reenlistment?","A categorization of Soldiers based on retention eligibility and reenlistment priorities."],
+["What tier must a Soldier be in to receive an SRB?","Tier 1 or Tier 2, based on MOS and qualifications."],
+["How can a unit track its retention mission progress?","Unit Retention reports and direct coordination with Career Counselors."]
+],
+awd:[
+["What are examples of unit awards?","Meritorious Unit Commendation, Army Superior Unit Award."],
+["Can a Soldier wear a foreign award?","Yes, but only with approval and IAW AR 600-8-22."],
+["What is the purpose of the Good Conduct Medal?","To recognize exemplary behavior, efficiency, and fidelity in active federal military service."],
+["What is the qualifying period for the Good Conduct Medal?","Three consecutive years of honorable service."],
+["How are oak leaf clusters used?","To denote subsequent awards of the same decoration."],
+["What is the difference between a badge and a tab?","Badges indicate qualification; tabs represent special skills (e.g., Ranger, Sapper)."],
+["Can a Soldier receive multiple awards for a single action?","No. Duplicate recognition for the same act or service is not authorized."],
+["What is the time limit to submit an award recommendation?","Within 2 years of the act or achievement."],
+["Can a disapproved award recommendation be resubmitted?","Yes, with additional justification or endorsements, within the submission timeframe."],
+["What is the highest peacetime award a Soldier can receive?","The Distinguished Service Medal (DSM)."],
+["What does the “C” device signify?","Meritorious service or achievement under combat conditions (combat eligible but not valorous)."],
+["What does the “R” device signify?","Remote impact: actions that had a significant effect on combat operations from a distance."],
+["Who has final approval authority for the Medal of Honor?","The President of the United States, with Congressional authorization."],
+["Why is proper award processing important for career progression?","Awards contribute to promotion points, personnel files, and recognition of performance."]
+],
+sharp:[
+["What regulation covers SHARP?","AR 600-52, the Army's standalone SHARP regulation (effective Feb 2025). It used to be part of AR 600-20."],
+["What are the three categories of sexual harassment?","Verbal, Non-Verbal, and Physical Contact."],
+["Give examples of verbal sexual harassment.","Sexual comments, sexual cadences, threats, whistling."],
+["Give examples of non-verbal sexual harassment.","Gestures, “undressing with the eyes,” images, cornering."],
+["Give examples of physical-contact sexual harassment.","Shoulder rubbing, patting, kissing, bumping, grabbing."],
+["What are the two types of sexual harassment?","Hostile Environment and Quid Pro Quo."],
+["What is Quid Pro Quo?","Demanding sexual favors in exchange for something."],
+["What is the DoD Safe Helpline number?","877-995-5247"],
+["Who are mandatory reporters for SHARP?","Commanders, law enforcement, CID, and healthcare providers (with exceptions for restricted reporting)."],
+["What happens when a Soldier files a restricted report?","The victim receives support services, but no formal investigation is launched."],
+["What happens when a Soldier files an unrestricted report?","A formal investigation is initiated and the chain of command is notified."],
+["What is a SAFE exam?","Sexual Assault Forensic Exam, conducted to collect evidence following a sexual assault."],
+["Who can perform a SAFE exam?","A certified Sexual Assault Medical Forensic Examiner (SAMFE) or equivalent."],
+["What is the Army’s goal in prevention education?","Eliminate sexual harassment and assault through awareness, culture change, and leadership."],
+["Can a Soldier be punished for a false SHARP claim?","Yes, if proven false and malicious under UCMJ."],
+["Are SHARP complaints in a Soldier’s permanent record?","Only if the case leads to formal punishment or action; otherwise confidential."],
+["Can a SHARP case impact a Soldier’s clearance?","Potentially, depending on the outcome and severity."],
+["What must commanders do on receiving an unrestricted report?","Ensure the victim’s safety, begin a formal report, and notify CID."],
+["How long does a formal SHARP investigation take?","Typically 60–90 days, depending on complexity."],
+["How often must SHARP training occur?","Annually for all Soldiers and DA Civilians."],
+["What was the I. A.M. STRONG campaign?","Intervene, Act, Motivate: a former SHARP campaign to promote intervention and awareness."]
+],
+asap:[
+["What regulation covers ASAP?","AR 600-85"],
+["What is the purpose of ASAP?","Prevent substance abuse, promote health, and maintain unit readiness."],
+["Who is eligible for ASAP services?","All Soldiers (active and reserve), civilian employees, and eligible Family members."],
+["What are the key components of ASAP?","Prevention, education, deterrence, identification, and rehabilitation."],
+["What is the unit commander’s role in ASAP?","Identify, refer, and support Soldiers with potential substance abuse issues."],
+["Is ASAP enrollment mandatory after a positive drug test?","Yes, for active-duty Soldiers."],
+["What are the types of referrals to ASAP?","Command, medical, self-referral, investigation, and urinalysis identification."],
+["What are the five ways a Soldier may be identified for ASAP?","Self-referral, commander/supervisor ID, biochemical ID, medical ID, investigation/apprehension."],
+["Is ASAP enrollment confidential?","Yes, with limits: command is informed of enrollment, but clinical details are protected."],
+["What happens if a Soldier relapses during or after ASAP?","Commanders may initiate separation; continued rehab may be authorized after case review."],
+["Can a Soldier deploy while enrolled in ASAP?","Generally no; they must complete the program unless waived."],
+["What happens if a Soldier refuses to enroll in ASAP?","The commander may proceed with administrative separation."],
+["Does ASAP cover prescription misuse?","Yes. ASAP covers all controlled substances, including prescription misuse."],
+["What is the Employee Assistance Program (EAP)?","Support for civilian employees with substance or personal issues."],
+["Is alcohol testing authorized for ASAP?","Yes, through breathalyzer or observed behavior, often tied to command-directed actions."],
+["What is a rehabilitation failure?","When a Soldier fails to meet program goals or relapses."],
+["Can ASAP participation affect promotion eligibility?","Yes. Soldiers flagged for substance abuse cannot be promoted."],
+["What is a rehabilitation plan?","A structured plan of counseling, goals, and timelines for recovery."],
+["What must a commander do after referring a Soldier to ASAP?","Ensure the Soldier attends all sessions and monitor progress."],
+["What is the role of the Unit Prevention Leader (UPL)?","Manage drug testing, training, and prevention activities in the unit."],
+["What training is required for UPLs?","A certified 40-hour UPL course."]
+],
+abcp:[
+["What regulation covers ABCP?","AR 600-9 (The Army Body Composition Program), as updated by Army Directive 2026-13 (Army Body Composition Program and Standards)."],
+["What does Army Directive 2026-13 do?","Consolidates ABCP changes and makes the waist-to-height ratio (WHtR) the ABCP measurement standard. Where it conflicts with other directives or regulations, the directive controls."],
+["What is the only authorized ABCP standard?","The waist-to-height ratio (WHtR). Height and weight screening tables are discontinued."],
+["Can a tape test or other body fat assessment be used to challenge a WHtR result?","No. No secondary or supplemental body composition methods are authorized to challenge the WHtR."],
+["What WHtR meets the standard?","Less than 0.55 (0.55 itself does not meet the standard)."],
+["How is WHtR calculated?","Waist circumference (measured at the navel) ÷ height, both in inches."],
+["How often must every Soldier have their WHtR measured?","At least twice per calendar year."],
+["What happens if a Soldier's initial WHtR does not meet the standard?","A confirmation measurement on the same duty day by a different team, before the commander takes any action."],
+["What happens to a Soldier with a WHtR of 0.55 or greater?","They are flagged and enrolled in the ABCP."],
+["How much time is required between the AFT/CFT and a WHtR?","At least 7 days. Commanders may deviate to meet urgent operational needs."],
+["Does a high AFT score exempt a Soldier from the WHtR standard?","No. No AFT score exempts a Soldier (AD 2025-17 was rescinded)."],
+["Where is the WHtR recorded?","On DA Form 5500 and in the Army Training Information System (ATIS). DA Form 5501 is rescinded."],
+["How soon did every Soldier need a WHtR recorded in ATIS?","No later than 90 days from the date of AD 2026-13."],
+["Can a commander order a WHtR assessment outside the normal schedule?","Yes, at any time, if they are concerned the Soldier does not meet the standard."],
+["Who runs the ABCP in a unit?","The commander, directly. The requirement to designate an NCO as ABCP administrator is rescinded."],
+["What flag code is used for ABCP, and is it transferable?","Flag code K (Noncompliance with ABCP). It is non-transferable; all ABCP transfer provisions in AR 600-8-2 are rescinded."],
+["What medical step follows ABCP enrollment for RA and AGR Soldiers?","The commander requests a medical exam to verify no underlying condition is the direct cause of weight gain or of failing the WHtR standard."],
+["What about medical exams for ARNG and USAR Soldiers?","The Soldier may request one if they believe a medical condition is the cause. It is at the Soldier's own expense when not on active duty."],
+["Are there monthly assessments or progress requirements in ABCP?","No. Both are rescinded. Commanders and supervisors decide when to assess."],
+["When is a Soldier removed from the ABCP?","As soon as they meet the WHtR standard (less than 0.55). Removal is administrative."],
+["What still follows AR 600-9 under the new directive?","Enrollment, disenrollment, counseling, and administrative actions."],
+["Can a Soldier be separated for failing ABCP right now?","Units may initiate separation, but no Soldier will be separated until HQDA completes a 180-day assessment and issues further guidance."],
+["Who does AD 2026-13 apply to?","Regular Army, ARNG/ARNGUS, USAR, USMA and Senior ROTC cadets, all retention actions, and all military schools and institutional training."],
+["What is the purpose of ABCP?","Ensure Soldiers maintain body composition conducive to optimal performance and health, supporting readiness and long-term health."],
+["Can a pregnant Soldier be enrolled in ABCP?","No, but body composition must be assessed within 6 months postpartum."],
+["When will AD 2026-13 go away?","It is rescinded once its changes are published in revised AR 600-9, AR 600-8-2, and AR 350-1 (due within 2 years)."]
+],
+promo:[
+["What regulation covers enlisted promotions and demotions?","AR 600-8-19"],
+["What are the TIS/TIG requirements for SGT?","Secondary zone: 16 months TIS / 4 months TIG. Primary zone: 34 months TIS / 10 months TIG."],
+["What are the TIS/TIG requirements for SSG?","Secondary zone: 46 months TIS / 6 months TIG. Primary zone: 70 months TIS / 16 months TIG."],
+["What is the promotion authority for SGT and SSG?","SGT: company commander (1LT or above). SSG: LTC or higher (AR 600-8-19, para 1-10)."],
+["What is the point of retention control in the promotion system?","Ensure Soldiers meet standards to stay eligible; those failing to advance may be separated."],
+["Is there a max number of waivers per board cycle?","No Army-wide limit, but units may limit them for fairness."],
+["What is Mandatory List Integration (MLI)?","Soldiers who meet TIS/TIG and PME are automatically added to the promotion list without being boarded."],
+["Can flagged Soldiers be boarded or promoted?","No. Flagged Soldiers are ineligible for all favorable personnel actions."],
+["What if a Soldier is selected but flagged before pin-on?","The promotion is placed on hold until the flag is removed."],
+["Can a Soldier decline promotion?","Yes, in writing, with counseling and approval requirements."],
+["Who can reduce a Soldier in grade?","Company commanders (E4 and below), field-grade commanders, or courts-martial."],
+["What counseling is required before recommending reduction for inefficiency?","At least one formal written counseling."],
+["What does “promotable status” mean?","Selected for promotion but not yet pinned on."],
+["What does a promotion board evaluate?","Military bearing, appearance, knowledge, leadership potential, and records."],
+["What is the Senior Enlisted Promotion Board?","A DA-level board that selects for SFC, MSG, and SGM."],
+["How does a Soldier earn more points between boards?","Update military/civilian education, awards, and AFT results through admin channels."]
+],
+prt:[
+["What are the principles of PRT?","Precision, progression, and integration."],
+["What is the recovery drill?","A sequence of exercises to cool down and recover after intense training."],
+["What are the exercises in the Recovery Drill?","Overhead Arm Pull, Rear Lunge, Extend and Flex, Thigh Stretch, Single-Leg Over, Groin, Calf, and Hamstring stretch."],
+["What is the minimum PRT session length?","60 minutes, including warm-up, activity, and cool-down."],
+["What are the AFT events?","3-rep max deadlift, hand-release push-up, sprint-drag-carry, plank, 2-mile run."],
+["What is the maximum AFT score?","500 points (100 per event)."],
+["What is the minimum passing AFT score?","60 points per event, 300 total."],
+["What are the alternate aerobic events?","2.5-mile walk, stationary cycle, row, or swim (based on profile)."],
+["How are AFT scores recorded?","On DA Form 705 (AFT Scorecard)."],
+["How does PRT support readiness?","Reduces injury, increases physical capability, and keeps Soldiers combat-ready."],
+["What does H2F stand for?","Holistic Health and Fitness."],
+["What is Conditioning Drill 1 (CD1)?","5 strength and mobility exercises used in the Toughening Phase."],
+["How often should units conduct PRT?","At least 5 days a week (commander’s discretion)."],
+["Who can take alternate AFT events?","Soldiers with a permanent profile limiting standard events."]
+],
+fam:[
+["What regulations cover Family Support?","AR 608-1 (Army Community Service) and AR 608-18 (Family Advocacy Program)."],
+["What programs make up Family Support?","ACS, MWR, FAP, EFMP, AER, NPSP, SOS, MFLC, and more depending on the installation."],
+["True or false: a battalion commander can authorize release from support obligations under specific conditions?","True (e.g., abuse or higher civilian spouse income)."],
+["What does ACS stand for and do?","Army Community Service: financial counseling, relocation assistance, and deployment readiness."],
+["What is the mission of FAP?","Prevent and respond to domestic violence, child abuse, and neglect."],
+["What are the core services of FAP?","Prevention education, victim advocacy, and intervention services."],
+["What does EFMP provide?","Services and coordination for Families with special medical or educational needs."],
+["How does EFMP help with assignments?","It ensures Soldiers are stationed where dependents’ medical and educational services are available."],
+["What is the primary goal of Army Family Programs?","Enhance readiness by supporting Soldier and Family resilience."],
+["What is the purpose of NPSP?","Support new and expecting parents through home visits, education, and resources."],
+["What is a Family Care Plan?","A documented plan for dependent care during deployments, TDY, or emergencies."],
+["Who must have a Family Care Plan?","Single parents, dual-military couples with dependents, and Soldiers with sole custody or adult dependents."],
+["What happens without a valid Family Care Plan?","The Soldier may be non-deployable and subject to separation."],
+["What assistance does AER provide?","Emergency financial help for rent, food, travel, vehicle repair, and more."],
+["What is Survivor Outreach Services (SOS)?","Support for Families of fallen Soldiers."],
+["Why is Family Support a readiness issue?","Strong Families reduce stress, improve focus, and support unit effectiveness and retention."]
+],
+flag:[
+["What is a flag and what does it do?","An administrative tool that suspends favorable actions (promotions, awards, schools) until the issue is resolved."],
+["What are reasons a Soldier can be flagged?","Adverse action, AFT failure, ABCP failure, investigation, involuntary separation, elimination, and more."],
+["What is the role of a flag in retention?","Soldiers cannot reenlist or extend while flagged."],
+["What are the two types of flags?","Non-transferable and transferable."],
+["What is a non-transferable flag?","Stays with the unit, cannot move with the Soldier (e.g., adverse actions, investigations, ABCP flag code K)."],
+["What is a transferable flag?","Follows the Soldier to a new unit (e.g., AFT failure). An ABCP flag (code K) is no longer transferable under AD 2026-13."],
+["When must a flag be initiated?","As soon as the unfavorable action is known (for example, a failed AFT or a confirmed WHtR of 0.55 or greater)."],
+["What is the purpose of a flag?","Protect the personnel system by ensuring only fully qualified Soldiers receive favorable actions."],
+["How long should a flag stay in effect?","As short as possible, reviewed monthly, removed once resolved."],
+["What happens to a promotion recommendation if a flag is initiated afterward?","It is revoked."],
+["Can a Soldier PCS while flagged?","Only if the flag is transferable."],
+["What form initiates a flag?","DA Form 268."],
+["What system tracks flags?","IPPS-A (Integrated Personnel and Pay System–Army)."],
+["What must accompany a DA Form 268 for AFT failure?","Official AFT results and supporting documentation."],
+["Who can remove a flag?","The same level of command that initiated it, or higher."],
+["What is the consequence of poor flag monitoring?","Career-impacting delays, erroneous promotions, and administrative errors."],
+["What role does the S1 play with flags?","Tracks and manages flags with commanders and IPPS-A."]
+],
+sp:[
+["What regulation covers suicide prevention?","AR 600-92, Army Suicide Prevention Program."],
+["What would you do if a Soldier’s morale is declining?","Counsel, check on well-being, offer resources (ACS, behavioral health), and model leader presence."],
+["What is the Army’s policy on suicide prevention?","Leaders at all levels are responsible for promoting mental health and reducing risk."],
+["What are risk factors for suicide?","Depression, relationship problems, financial stress, substance abuse, trauma history, social isolation."],
+["What are protective factors against suicide?","Strong relationships, sense of purpose, resilience, access to care, positive coping skills."],
+["What are warning signs of suicide?","Talking about death, giving away possessions, withdrawing, sudden mood swings."],
+["What training is required under SP2?","Annual ACE-SI (Suicide Intervention) for all Soldiers and leaders."],
+["What is the commander’s role in suicide prevention?","Foster a positive climate, ensure training, identify at-risk Soldiers, ensure timely referral."],
+["What is the minimum response to a suicide threat or attempt?","Remove from weapons, keep under supervision, escort to behavioral health."],
+["Who should be notified in a suicide-related incident?","Chain of command, Behavioral Health, Chaplain, ASAP (if related), law enforcement (if needed)."],
+["What is the primary tool for identifying suicide risk?","Leader engagement and knowing your Soldiers."],
+["How can units reduce stigma around seeking help?","Normalize mental-health conversations; seeking help is a sign of strength."],
+["What is postvention?","Actions after a suicide to support survivors, reduce further risk, and restore unit function."],
+["What is “means restriction”?","Reducing access to tools commonly used in suicide (weapons, medication)."],
+["Can at-risk Soldiers be placed on duty restriction?","Yes, including removing weapon access and close monitoring."],
+["What should units do after a suicide attempt?","Support recovery, engage behavioral health, and conduct postvention with the unit."],
+["What role do battle buddies play?","Spot warning signs early and encourage seeking help."],
+["Why is suicide prevention a command responsibility?","Leaders shape the climate, enforce resilience training, and are closest to at-risk Soldiers."]
+],
+ucmj:[
+["What is the purpose of the UCMJ?","Establish legal standards and maintain good order and discipline."],
+["What are the three types of courts-martial?","Summary, Special, and General."],
+["What is a Summary Court-Martial?","Lower-level court for minor offenses; max confinement 30 days."],
+["What is a Special Court-Martial?","Mid-level trial for more serious offenses, similar to a misdemeanor trial."],
+["What is a General Court-Martial?","Highest-level trial; can result in dishonorable discharge or confinement over one year."],
+["What is an Article 15?","Nonjudicial punishment (NJP) imposed by a commander for minor offenses."],
+["What are the types of Article 15?","Summarized, Company-grade, and Field-grade."],
+["Can a Soldier refuse an Article 15?","Yes, unless attached to or embarked in a vessel (the guide says deployed/field)."],
+["Max punishment under a Company-grade Article 15?","14 days extra duty, 14 days restriction, 7 days pay forfeiture, oral or written reprimand."],
+["Max punishment under a Field-grade Article 15?","45 days extra duty, 60 days restriction, ½ month’s pay for 2 months, reduction (E4 and below)."],
+["Can a Soldier be promoted while pending UCMJ?","No. They are flagged and ineligible for favorable actions."],
+["Who can impose a Field-grade Article 15?","A commander in the rank of MAJ or above."],
+["What is double jeopardy under the UCMJ?","A Soldier can’t be tried or punished twice for the same offense."],
+["What happens when a Soldier appeals an Article 15?","A higher commander reviews it; punishment may be set aside, reduced, or upheld."],
+["What is a GOMOR?","General Officer Memorandum of Reprimand, filed locally or permanently."],
+["Can a GOMOR affect a career?","Yes, especially if filed in the OMPF."],
+["What is the purpose of due process?","Ensure fairness and protect Soldiers’ legal rights."],
+["What must a commander consider before imposing UCMJ?","Severity of the offense, the Soldier’s record, and the evidence."],
+["What does “military jurisdiction” mean?","The military’s legal authority over service members for UCMJ offenses."]
+],
+safe:[
+["What are the five steps of risk management?","1) Identify hazards 2) Assess hazards 3) Develop controls and make decisions 4) Implement controls 5) Supervise and evaluate."],
+["What is the goal of the Army Safety Program?","Minimize risk to personnel, equipment, and operations through systematic safety practices."],
+["What is the Army’s approach to safety?","Risk management integrated into all activities and operations."],
+["What is a hazard?","Any actual or potential condition that can cause injury, illness, or equipment damage."],
+["What is residual risk?","Risk remaining after controls are implemented."],
+["Who is responsible for safety?","All Soldiers; commanders are ultimately responsible in their units."],
+["What is the role of the unit safety officer?","Advise the commander and help implement the safety program."],
+["Examples of unit safety programs?","Motor pool, weapons, range, and POV safety."],
+["What is an accident?","An unplanned event that causes injury, illness, or property damage."],
+["When must an accident be reported?","As soon as possible, especially loss of life, permanent disability, or property damage."],
+["How do you mitigate risk in a convoy?","PCCs, safety briefs, rehearsals, and risk assessments."],
+["How often are safety inspections conducted?","At least annually or as directed by the commander."],
+["Does off-duty behavior fall under the Safety Program?","Yes. Soldiers apply risk management off duty too."],
+["What high-risk activities need additional controls?","Ranges, convoys, aircraft missions, swimming, motorcycle riding."]
+],
+cns:[
+["What is directive counseling?","Leader-centered: the leader identifies the problem and solutions."],
+["What is non-directive counseling?","Soldier-centered: the Soldier develops their own solutions with guidance."],
+["What is combined counseling?","A mix of directive and non-directive; the most common and flexible approach."],
+["When should initial counseling occur?","Within the first 30 days of assuming responsibility for a Soldier."],
+["How often should NCOs counsel junior enlisted?","Monthly (may vary by performance and unit SOP)."],
+["What is performance counseling?","Covers duty performance: strengths, areas to improve, expectations, goals, schooling, promotion."],
+["Why does follow-up matter in counseling?","Ensures goals are met, provides support, and adjusts the plan."],
+["Can counseling be used for corrective action?","Yes. It helps prevent more serious disciplinary measures."],
+["What must a written counseling include?","Key points, expectations, plan of action, and responsibilities."],
+["Can a Soldier refuse to sign a counseling?","Yes; annotate “Soldier refused to sign.”"],
+["Does refusing to sign invalidate a counseling?","No, if properly documented."],
+["Can counseling be verbal?","Yes, but significant events, infractions, and career development should be documented."],
+["Examples of event-oriented counseling?","Reception and integration, crisis, referral, and promotion/reduction counseling."]
+],
+spon:[
+["What is the sponsorship form?","DA Form 5434 (Sponsorship Program Counseling and Information Sheet)."],
+["What section of DA Form 5434 does the sponsor fill out?","Section 3."],
+["What is the sponsorship website?","TASP through Army Career Tracker (ACT)."],
+["What is the purpose of the Sponsorship Program?","Help Soldiers and Families integrate into new units and installations."],
+["When must DA Form 5434 be initiated?","Within 72 hours of receiving assignment instructions."],
+["Who is eligible for sponsorship?","All Soldiers E1–O6 and civilians GS-15 and below."],
+["For whom is sponsorship mandatory?","E1–E6, W1–W2, and O1–O3."],
+["What rank should a sponsor ideally be?","Equal to or higher than the incoming Soldier, same MOS/branch when possible."],
+["What is the role of a senior sponsor?","Support incoming officers and senior NCOs with integration."],
+["What is the losing unit’s responsibility?","Ensure the Soldier completes their part of DA Form 5434 and out-processes."],
+["Can a Soldier request a new sponsor?","Yes, through the chain of command or Sponsorship Coordinator."],
+["What is good in-processing practice?","Meet the Soldier on arrival, escort to key locations, provide a checklist."],
+["What if a unit fails to assign a sponsor?","Hurts morale and readiness; can result in an IG finding."],
+["What issues do sponsors help with?","Housing, transportation, childcare, spouse employment, area orientation."],
+["Can civilian employees receive sponsors?","Yes, through the Civilian Sponsorship Program."],
+["What is the commander’s role in sponsorship?","Ensure sponsors are assigned, trained, and effective."],
+["How can a unit evaluate its sponsorship program?","Feedback, Soldier surveys, and retention indicators."]
+],
+tarp:[
+["How soon must suspicious activity be reported?","Immediately, within 24 hours of awareness."],
+["Who can you report TARP concerns to?","Chain of command, Counterintelligence, Security Manager, or MPs."],
+["What is an insider threat?","A person with authorized access who uses it to harm national security."],
+["What are foreign intelligence entities (FIE)?","Foreign organizations or individuals trying to gather U.S. defense information."],
+["What is sabotage in TARP?","Deliberate damage or disruption of military operations or assets."],
+["What is an unauthorized foreign contact?","Contact with a foreign national not reported to security, especially under suspicious circumstances."],
+["What is a security compromise?","Loss, suspected loss, or unauthorized access to classified information."],
+["Is failing to report a threat a violation?","Yes; it can bring administrative or legal action."],
+["Can social media behavior trigger TARP concerns?","Yes, sharing sensitive info or showing concerning foreign links."],
+["What does suspicious behavior look like?","Sudden wealth, unusual hours, data hoarding, secrecy around classified systems."],
+["Can civilians and contractors report TARP incidents?","Yes. All personnel are responsible for reporting."],
+["Is espionage punishable under the UCMJ?","Yes, under Article 106a."],
+["Why is TARP training essential?","Informed, alert personnel are the first line of defense against insider threats."],
+["What are commanders’ TARP responsibilities?","Ensure annual training and report all CI-related threats."],
+["What report is submitted after TARP-related activity?","A Serious Incident Report (SIR) or CI incident report."],
+["Are anonymous TARP tips accepted?","Yes, through CI channels or iSALUTE."],
+["What is iSALUTE?","A secure Army platform for reporting suspicious behavior."],
+["Can foreign travel create TARP risk?","Yes. Travel to high-risk countries must be reported and monitored."]
+],
+nco:[
+["What are the leader attributes?","Character, presence, and intellect."],
+["What are the leader competencies?","Leads, develops, and achieves."],
+["What is the NCO Support Channel?","A channel of communication and supervision supporting the chain of command, from the CSM down through all NCOs."],
+["NCO Support Channel vs Chain of Command?","The chain of command includes officers; the NCO support channel includes only NCOs."],
+["What is the foundation of an NCO’s authority?","Legal authority (rank and position) and moral authority (competence and trust)."],
+["What is mentorship?","A more experienced leader guiding the development of a junior Soldier or peer."],
+["Why does tradition matter in the NCO Corps?","It reinforces pride, continuity, and identity in the profession of arms."],
+["What does “lead by example” mean?","Demonstrating the standards and behavior you expect through your own actions."],
+["What role do NCOs play in enforcing standards?","Standard bearers who correct deficiencies on the spot."],
+["What is expected of NCOs in training?","Plan, prepare, execute, and assess training."],
+["What are the domains of leader development?","Institutional, operational, and self-development."],
+["What is counseling’s role in leadership?","Feedback, accountability, and personal and professional development."],
+["What is “Be, Know, Do”?","Be a leader of character, know your job and your Soldiers, do what is right."],
+["What is expected from a Sergeant Major?","Senior enlisted leadership, mentoring junior NCOs, advising commanders."],
+["What is stewardship?","Managing the Army profession responsibly for future generations."],
+["How does an NCO build esprit de corps?","Upholding traditions, maintaining morale, instilling pride."]
+],
+trn:[
+["What is the METL?","Mission Essential Task List: tasks a unit must accomplish to accomplish its mission."],
+["What is the purpose of a training meeting?","Review past training, plan upcoming training, and sync with the unit mission."],
+["What tool tracks and plans training?","Digital Training Management System (DTMS)."],
+["What is “crawl-walk-run”?","A progressive training model that builds competence and confidence."],
+["What is collective training?","Training focused on unit tasks and teamwork."],
+["What is individual training?","Training that builds a Soldier’s personal skills and MOS proficiency."],
+["What is a training objective?","A clearly defined goal the training is designed to achieve."],
+["What is the role of an AAR?","Review what happened, why, and how to improve."],
+["What is readiness?","The ability of a unit to perform its mission when and where required."],
+["How do leaders make training effective?","Apply the operations process, rehearse, and use realistic conditions."],
+["What does “train as you fight” mean?","Replicate combat conditions as closely as possible."],
+["What principle supports long-term readiness?","Train to sustain."],
+["What are the parts of a good training plan?","Tasks, conditions, standards, resources, and a timeline."],
+["Why does risk management matter in training?","Keeps training realistic yet safe, reducing preventable injuries."]
+],
+unif:[
+["What supplements AR 670-1?","DA PAM 670-1."],
+["Where are ribbons worn on the AGSU?","Centered 1/8 inch above the left breast pocket, in order of precedence."],
+["How do you perform a uniform inspection?","Inspect grooming, authorized wear, awards, insignia, cleanliness, fit, and serviceability IAW AR 670-1 / DA PAM 670-1."],
+["What is the purpose of AR 670-1?","Uniformity, professionalism, and discipline across the force."],
+["What is the current service uniform?","Army Green Service Uniform (AGSU)."],
+["What is the authorized combat uniform?","Operational Camouflage Pattern (OCP)."],
+["What boots are authorized with OCPs?","Coyote brown combat boots."],
+["Are braids or twists authorized for female Soldiers?","Yes, if neat, conservative, and not interfering with headgear."],
+["What are the fingernail rules?","Clean, well-groomed, not interfering with duty; females may wear clear or neutral polish."],
+["Are dental ornaments authorized?","No. Gold caps, crowns, or decorative dental work are unauthorized."],
+["Can Soldiers wear religious head coverings?","Yes, with an approved religious accommodation."],
+["Are visible arm or leg tattoos disqualifying?","No, unless extremist, indecent, sexist, or racist."],
+["What does “conservative” mean in AR 670-1?","Not faddish, exaggerated, or meant to draw attention."],
+["Are commercial bags authorized in uniform?","Yes, solid black or matching pattern, over the shoulder or across the back."],
+["What jewelry is authorized in uniform?","One watch, one ID bracelet, and two rings (unless prohibited for safety)."],
+["What sunglasses are authorized?","Conservative black or brown lenses and frames; no mirrored lenses or ornamentation."],
+["What is the headphone policy in uniform?","Only in designated areas; not while walking outdoors in uniform."],
+["What happens for violating AR 670-1?","Counseling, administrative action, or UCMJ depending on severity."]
+],
+ncoer:[
+["What are the senior rater’s responsibilities?","Evaluate potential, ensure fairness, and rank within the senior rater profile."],
+["Can a Soldier appeal an NCOER?","Yes, if it is inaccurate, unjust, or otherwise flawed."],
+["What comments are prohibited in an NCOER?","Comments based on race, religion, gender, marital status, or other protected categories."],
+["What should be the basis for evaluation?","Duty performance, adherence to Army Values, and leadership."],
+["How does the NCOER align with leadership doctrine?","Uses attributes (character, presence, intellect) and competencies (leads, develops, achieves)."],
+["What report is used when a Soldier departs a unit?","Change of Rater or PCS report."],
+["Why does the NCOER system matter?","Accountability, professional development, and fair recognition."],
+["Max “Most Qualified” a senior rater can give?","Less than 50% (no more than 49%) of their profile."],
+["Can a Soldier be rated without a leadership position?","Yes, if performing duties that warrant evaluation."],
+["Minimum days a rater must supervise for an NCOER?","90 days."],
+["Minimum time for a senior rater?","60 days."],
+["What must support a Relief for Cause NCOER?","Misconduct, poor performance, or loss of confidence, documented."],
+["What is a “Complete the Record” report?","Supports selection boards when a full-period evaluation isn’t available."]
+],
+meo:[
+["What regulation covers MEO?","AR 600-20, Chapter 6."],
+["What is the purpose of the MEO program?","Fair treatment and equal opportunity free of discrimination and harassment."],
+["Who is covered under MEO?","All Soldiers and Family members in Army-controlled environments."],
+["What are the protected categories under MEO?","Race, color, religion, sex (including gender identity), national origin, and sexual orientation."],
+["What are the types of MEO complaints?","Informal and formal."],
+["What is an informal complaint?","Resolved at the lowest level without formal documentation or investigation."],
+["What is a formal complaint?","A written allegation on DA Form 7279 that requires investigation."],
+["What must command do after a formal complaint?","Appoint an investigating officer and protect the complainant from retaliation."],
+["Are anonymous MEO complaints accepted?","Yes, but they may be harder to investigate."],
+["What is an EO climate assessment?","A survey of the command’s climate on respect, fairness, and inclusion."],
+["What tool assesses command climate?","DEOCS: Defense Organizational Climate Survey."],
+["How often is a climate survey required?","Within 120 days of assuming command and annually after."],
+["What is the EOA’s role in a formal complaint?","Advise the commander, track and process, ensure compliance."],
+["What training is required for EOLs?","A 60-hour EOL certification course."],
+["What if a complaint is substantiated?","The commander takes corrective or disciplinary action."],
+["What if a complaint is unsubstantiated?","Follow up to ensure no retaliation or climate issues persist."],
+["How does a complainant appeal a formal finding?","To the next higher commander within 7 days of receiving findings."]
+]};
+// Situational prompts from the guide + suggested points to hit (not from the guide)
+const S=[
+["ret","Your Soldier says they plan to leave the Army. They're 6 months from ETS.",["Do retention counseling now; ask why they're leaving and listen","Get them with the Career Counselor (SSG Sellers) on options, bonuses, Reserve Component","If they still leave, support transition and paperwork early","Cite AR 601-280"]],
+["ret","Your Soldier was flagged for failing the WHtR, has an exceptional record, and wants to reenlist.",["Flagged Soldiers can't reenlist or extend","Build an ABCP action plan to meet the WHtR standard fast","Loop in the Career Counselor on timing and windows","Cite AR 601-280 / AR 600-9"]],
+["ret","Separation paperwork has been initiated. Your Soldier asks to submit reenlistment paperwork first.",["Be honest: initiated separation generally makes them ineligible","Refer to the Career Counselor and legal for their rights","Keep counseling and leading them through the process"]],
+["ret","Your 17C wants to reenlist to reclass to 11B. 17C is a shortage MOS.",["Support the goal, but be clear shortage-MOS reclass out may be restricted","Send them to the Career Counselor for eligibility and options","Document the counseling and follow up"]],
+["asap","Your Soldier pops hot on a UA, denies use, claims a prescription. The PCM says no prescription in 6 months.",["Don't decide guilt; notify the chain of command","ASAP enrollment is mandatory after a positive test; flag","Keep treating the Soldier professionally; Soldier can consult TDS","Cite AR 600-85"]],
+["asap","Your self-referred Soldier has missed 2 ASAP appointments.",["Counsel them right away and find out why","Inform the commander; missed sessions can lead to rehab failure","Remove barriers (schedule, transport) and set expectations"]],
+["asap","A fellow NCO admits to using cannabis, wants to stop, but doesn't want the commander to know because of airborne school.",["You can't help hide it; integrity comes first","Push them to self-refer to ASAP","Explain that the chain of command must know"]],
+["asap","Your new 19-year-old Soldier smells of alcohol on day one.",["Remove from duty and keep them safe and supervised","Notify the chain; commander can direct testing","Underage drinking and possible impairment on duty: counsel and refer to ASAP"]],
+["abcp","Your Soldier fails the WHtR 2 months before an OCONUS PCS. They already put the house on the market and told their family.",["Make sure a different team confirms it the same duty day before anything else","Flag (code K), enroll in ABCP, counsel; commander requests the medical exam","The ABCP flag is non-transferable under AD 2026-13, so the PCS is likely on hold: work it with S1 and the commander right away","Build a plan to get under 0.55 fast; they leave ABCP as soon as they meet it","Cite AR 600-9 and AD 2026-13"]],
+["abcp","Your Soldier is enrolled in ABCP and has approved leave for the last 3 weeks of the month. They ask if they should cancel so they can be measured again.",["No need to cancel just for that: monthly assessments and progress requirements were rescinded by AD 2026-13","Commanders and supervisors decide when to assess, so set a re-measure for when they get back, or before they leave if they're ready","They're removed as soon as they meet the standard, so keep working the plan on leave","Document the counseling"]],
+["promo","Your Soldier has been promotable 8 months, waiting for points; cutoffs haven't gone above 200.",["Show them their points and the gap","Plan: AFT score, civilian ed, correspondence courses, awards","Have S1 recompute points after each update"]],
+["promo","A strong Soldier in the primary zone for SGT won't go to the board out of fear.",["Mentor them: mock boards, study plan, bio practice","Remind them the board wants leaders, not robots","Share your own board experience"]],
+["promo","A SGT demoted to SPC after UCMJ is now your Soldier. Would you recommend them later?",["Clean-slate initial counseling, clear expectations","Judge them on current performance","Recommend them only once they've earned it"]],
+["fam","Your Soldier comes in with bruises and says the spouse did it but doesn't want anyone in trouble.",["Safety first; take it seriously","Report to the chain of command and FAP; don't promise confidentiality","Connect them with a victim advocate","Cite AR 608-18"]],
+["fam","Another NCO heard your Soldier brag about hitting their daughter.",["Report it: chain of command, FAP, law enforcement as needed","Don't investigate on your own","Protect the child first"]],
+["fam","Your Soldier's child has a severe learning disability; they got orders to a small base.",["Make sure the family is enrolled in EFMP","Work with S1/branch on EFMP screening and assignment options","Advise them not to just decline orders"]],
+["flag","Your Soldier was flagged on the 19th for failing the WHtR; the promotion list came out the 20th with their name.",["They can't be promoted while flagged; promotion is on hold","Enroll in ABCP and build the plan","Once the flag lifts, work with S1 on the promotion"]],
+["flag","An IPPS-A error flagged your Soldier and they were passed over for promotion.",["Get proof they met requirements; go to S1 and the chain","Have the flag removed in IPPS-A","Request correction and retroactive promotion through S1"]],
+["spon","You're assigned as sponsor for SPC Smith, married with kids.",["Contact them quickly; DA Form 5434 Section 3","Send a welcome packet: housing, schools, childcare, spouse employment","Stay in touch until arrival"]],
+["spon","The Soldier you sponsored arrives.",["Meet them on arrival","Escort through in-processing with a checklist","Introduce them to the team and follow up after"]],
+["spon","As a SGT, you're assigned to sponsor a LTC.",["Execute it professionally","Sponsors should ideally be equal or higher rank: inform the chain and coordinate with a senior sponsor","Still help with every logistic you can"]],
+["unif","You see a SFC berating your Soldier for a beard they have a religious accommodation for.",["Respectfully step in and explain the approved accommodation","Show documentation","Raise it through the NCO support channel if needed"]],
+["unif","Your Soldier shows up in a PT shirt, OCP bottoms, shower shoes, an ACH, and jewelry.",["On-the-spot correction","Send them to fix it and set a time to report back","Counsel and document; cite AR 670-1"]],
+["unif","Your Soldier shows up Monday with a face tattoo. Can you force removal?",["No, you can't force removal","Face tattoos violate AR 670-1: counsel and notify the commander","Commander decides next steps; Soldier may choose removal"]],
+["meo","At a weekend get-together, you find your peer has a swastika on their wall.",["Address it directly with them","Report it to the chain of command / MEO","Extremist symbols conflict with AR 600-20"]],
+["meo","You overhear a 1SG make a bigoted comment about a nationality.",["Rank doesn't excuse it","Respectfully address it or take it to the CSM, EOA, or IG","Cite AR 600-20 Ch. 6"]],
+["meo","Your Soldier says peers keep bringing up their race and saying that's why they aren't promoted.",["Take it seriously; explain informal vs formal (DA Form 7279) options","Involve the EOL/EOA; protect from retaliation","Correct the peers and follow up"]]
+];
+const VERIFY_NOTE="Flagged VERIFY in your guide";
+
+// ---------- state ----------
+const KEY="boardprep.v1";
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+if(!store._abcp2026){Object.keys(store).forEach(k=>{if(k.startsWith("abcp-"))delete store[k]});store._abcp2026=1;save()}
+// Your edits sit on top of the built-in cards. Card ids never change, so progress stays attached.
+const EKEY="boardprep.edits";
+let EDITS={changed:{},removed:[],added:[]};
+try{const e=JSON.parse(localStorage.getItem(EKEY)||"null");if(e)EDITS={changed:e.changed||{},removed:e.removed||[],added:e.added||[]}}catch(e){}
+const saveEdits=()=>{try{localStorage.setItem(EKEY,JSON.stringify(EDITS))}catch(e){}};
+const BASE={};TOPICS.forEach(t=>C[t.id].forEach((c,i)=>{BASE[t.id+"-"+i]={id:t.id+"-"+i,t:t.id,q:c[0],a:c[1],v:!!c[2]}}));
+const ALL=[];
+function buildAll(){
+  ALL.length=0;
+  const rm=new Set(EDITS.removed);
+  Object.values(BASE).forEach(b=>{if(rm.has(b.id))return;const ch=EDITS.changed[b.id];
+    ALL.push(ch?{...b,q:ch.q,a:ch.a,v:false,edited:true}:{...b})});
+  EDITS.added.forEach(c=>{if(!rm.has(c.id)&&TOPICS.some(t=>t.id===c.t))ALL.push({id:c.id,t:c.t,q:c.q,a:c.a,v:false,custom:true})});
+  if(typeof CARDS==="object"){Object.keys(CARDS).forEach(k=>delete CARDS[k]);ALL.forEach(c=>CARDS[c.id]=c)}
+}
+buildAll();
+const byTopic=id=>ALL.filter(c=>c.t===id);
+const lvl=id=>store[id]||0; // 0 new, 1 seen, 2 checked once, 3 mastered
+const topicPct=id=>{const cs=byTopic(id);if(!cs.length)return 0;return Math.round(cs.reduce((s,c)=>s+Math.min(lvl(c.id),3),0)/(cs.length*3)*100)};
+const allWords=s=>[...new Set(String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").split(" ").filter(Boolean))];
+// Key words are the words that carry the answer. A very short answer such as "No" keeps all of its words.
+const keyWords=s=>{const w=allWords(s),k=w.filter(x=>(/\d/.test(x)||x.length>2)&&!["the","and","for","with","are","that","from","not"].includes(x));return k.length?k:w};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const app=document.getElementById("app");
+let S_={};
+const CHECK_EVERY=6;
+
+// ---------- saved spot ----------
+const SESS="boardprep.session";
+var CARDS=Object.fromEntries(ALL.map(c=>[c.id,c]));
+function saveSession(o){try{localStorage.setItem(SESS,JSON.stringify({...o,at:Date.now()}))}catch(e){}}
+function loadSession(){
+  try{const s=JSON.parse(localStorage.getItem(SESS)||"null");
+    if(!s||typeof s!=="object")return null;
+    if(s.type==="study"&&Array.isArray(s.queue))return s;
+    if(s.type==="partner"&&Array.isArray(s.items)&&s.items.length)return s;
+    return null}catch(e){return null}
+}
+function clearSession(){try{localStorage.removeItem(SESS)}catch(e){}}
+const serItem=it=>({kind:it.kind,c:it.kind==="q"?it.card.id:S.indexOf(it.sit),answers:it.answers,tries:it.tries,push:it.push,chat:it.chat||[]});
+const desItem=o=>{const card=o.kind==="q"?CARDS[o.c]:null,sit=o.kind==="sit"?S[o.c]:null;if(!card&&!sit)return null;
+  return {kind:o.kind,card,sit,answers:o.answers||[],tries:o.tries||0,push:o.push||"",chat:o.chat||[]}};
+function saveStudy(){saveSession({type:"study",label:S_.label,queue:S_.queue.map(c=>c.id),batch:S_.batch.map(c=>c.id),done:S_.done,total:S_.total})}
+function savePartner(){
+  const box=document.getElementById("chat");
+  if(!PS||PS.phase==="busy"||!box)return;
+  saveSession({type:"partner",board:PS.board,i:PS.i,phase:PS.phase,titles:PS.titles,asked:PS.asked,canOverride:!!PS.canOverride,rq:PS.rq??-1,
+    items:PS.items.map(serItem),results:PS.results.map(r=>({it:serItem(r.it),g:r.g===undefined?null:r.g,pending:r.g===undefined})),
+    chat:box.innerHTML});
+}
+function sessionLabel(s){
+  if(s.type==="study")return `Flashcards: ${s.label}, ${s.done} of ${s.total} done`;
+  return `${s.board?"Mock board":"Study Partner"}: question ${s.i+1} of ${s.items.length}`;
+}
+function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} hr ago`:`${Math.round(m/1440)} days ago`}
+function resumeSession(s){
+  if(s.type==="study"){
+    const q=s.queue.map(id=>CARDS[id]).filter(Boolean);
+    S_={mode:"study",label:s.label,queue:q,done:s.done,total:s.total,batch:(s.batch||[]).map(id=>CARDS[id]).filter(Boolean),flipped:false};
+    if(!q.length&&!S_.batch.length){clearSession();return home()}
+    return renderStudy();
+  }
+  const items=s.items.map(desItem).filter(Boolean);
+  if(!items.length||s.i>=items.length){clearSession();return home()}
+  PS={board:s.board,items,i:s.i,phase:s.phase,titles:s.titles||0,asked:s.asked||0,canOverride:!!s.canOverride,rq:s.rq??-1,
+    results:(s.results||[]).map(r=>{const it=desItem(r.it);if(!it)return null;
+      if(!s.board)return {it,g:r.g};
+      const o={it};o.p=r.pending?callGrade(it,true).catch(()=>null):Promise.resolve(r.g);o.p.then(g=>{o.g=g;if(PS&&PS.results.includes(o))savePartner()});return o}).filter(Boolean)};
+  partnerUI(s.chat);
+  pcount.textContent=`Question ${PS.i+1} of ${PS.items.length}`;
+  pbar.style.width=(PS.i/PS.items.length*100)+"%";
+  bubble("note",null,"Picked up where you left off.");
+  setComposer(["answer","push","graded","self"].includes(s.phase)?s.phase:"answer");
+}
+
+function home(){
+  const mastered=ALL.filter(c=>lvl(c.id)>=3).length, seen=ALL.filter(c=>lvl(c.id)>=1).length;
+  const sess=loadSession();
+  app.innerHTML=`
+  <header class="top"><div><div class="eyebrow">SSG board · study drill</div><h1>Board Prep</h1></div>
+  <button class="back" id="reset">Reset</button></header>
+  ${sess?`<div class="resume"><div><div class="eyebrow">Saved spot · ${ago(sess.at)}</div><b>${esc(sessionLabel(sess))}</b></div>
+    <div class="row"><button class="btn" id="resumeBtn">Resume</button><button class="btn ghost" id="dropBtn">Discard</button></div></div>`:""}
+  <div class="stats">
+    <div class="stat"><b>${ALL.length}</b><span>cards</span></div>
+    <div class="stat"><b>${seen}</b><span>studied</span></div>
+    <div class="stat"><b>${mastered}</b><span>mastered</span></div>
+  </div>
+  <div class="partner-cta">
+    <div><h2>Study Partner</h2><p class="small">Your partner asks the question, you answer it, and it tells you what you missed. Includes a mock board.</p></div>
+    <button class="btn" id="partner">Start</button>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="weak">Study weakest</button>
+    <button class="btn ghost" id="mixed">Mixed check-in</button>
+  </div>
+  <div class="row"><button class="btn ghost" id="regbtn">Regulations (${REGS.length})</button>
+  <button class="btn ghost" id="sit">Situationals (${S.length})</button></div>
+  <div class="row"><button class="btn ghost" id="editBtn">Edit cards</button>${AI.settings?`<button class="btn ghost" id="aiBtn">AI grader settings</button>`:""}</div>
+  <div class="tip"><strong>Answer format.</strong> Open with the board member's title, restate the question, answer, then cite the reg. If you only know part: “That's all I can recall at this time. For additional guidance I'd reference AR 600-9.”</div>
+  <div><h2>Topics</h2><p class="small">Every ${CHECK_EVERY} cards you get a quick check-in. Miss one and it comes back.</p></div>
+  <div class="topics">${TOPICS.map(t=>{const p=topicPct(t.id);return `
+    <button class="topic" data-t="${t.id}"><span class="num">${t.n}</span>
+    <span class="name">${esc(t.name)}<span class="reg" style="display:block">${esc(t.reg)} · ${byTopic(t.id).length} cards</span><span class="bar"><i style="width:${p}%"></i></span></span>
+    <span class="pct">${p}%</span></button>`}).join("")}</div>`;
+  app.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{const cs=byTopic(b.dataset.t);if(cs.length)startStudy(cs,TOPICS.find(t=>t.id===b.dataset.t).name)});
+  weak.onclick=()=>{const pool=shuffle(ALL).sort((a,b)=>lvl(a.id)-lvl(b.id)).slice(0,18);startStudy(pool,"Weakest cards")};
+  mixed.onclick=()=>{const pool=shuffle(ALL.filter(c=>lvl(c.id)>=1)).slice(0,10);startCheck(pool.length>=4?pool:shuffle(ALL).slice(0,10),"Mixed check-in",true)};
+  sit.onclick=()=>startSit();
+  regbtn.onclick=regScreen;
+  partner.onclick=partnerSetup;
+  editBtn.onclick=()=>editScreen();
+  if(AI.settings) aiBtn.onclick=()=>AI.settings(home);
+  if(sess){resumeBtn.onclick=()=>resumeSession(sess);dropBtn.onclick=()=>{clearSession();home()}}
+  reset.onclick=()=>{if(reset.dataset.armed){store={_abcp2026:1};save();home()}else{reset.dataset.armed=1;reset.textContent="Tap again to reset"}};
+  window.scrollTo(0,0);
+}
+
+// ---------- study ----------
+function startStudy(cards,label){
+  S_={mode:"study",label,queue:shuffle(cards),done:0,total:cards.length,batch:[],flipped:false};
+  renderStudy();
+}
+function renderStudy(){
+  if(!S_.queue.length){ if(S_.batch.length) return startCheck(S_.batch.splice(0),S_.label,false,true); return finishStudy(); }
+  const c=S_.queue[0], t=TOPICS.find(x=>x.id===c.t);
+  saveStudy();
+  app.innerHTML=`
+  <button class="back" id="quit">← Save and exit</button>
+  <div class="progress"><span class="eyebrow">${esc(S_.label)}</span><span class="eyebrow">${S_.done}/${S_.total}</span></div>
+  <div class="track"><i style="width:${S_.done/S_.total*100}%"></i></div>
+  <div class="card">
+    <div class="reg">${esc(t.name)} · ${esc(t.reg)}</div>
+    <div class="q">${esc(c.q)}</div>
+    ${S_.flipped?`<div class="a">${esc(c.a)}</div>${c.v?`<span class="verify">${VERIFY_NOTE}</span>`:""}`:`<p class="small">Say your answer out loud first, board style.</p>`}
+  </div>
+  ${S_.typing?`<div class="typebox">
+    <label for="typed" class="eyebrow">Type the answer to lock it in</label>
+    <textarea id="typed" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it out from the card above"></textarea>
+    <div class="typemeter"><div class="track"><i id="tm" style="width:0%"></i></div><span class="eyebrow" id="tc"></span></div>
+    <div class="row"><button class="btn" id="cont" disabled>Continue</button><button class="btn ghost" id="close" disabled>Close enough</button></div>
+  </div>`
+  :S_.flipped?`<div class="row"><button class="btn bad" id="again">Missed it</button><button class="btn good" id="got">Got it</button></div>`
+  :`<button class="btn" id="flip">Show answer</button>`}`;
+  quit.onclick=home;
+  if(S_.typing){
+    const keys=keyWords(c.a), need=keys.length<=4?keys.length:Math.ceil(keys.length*.8);
+    const ta=document.getElementById("typed"), btn=document.getElementById("cont"), cl=document.getElementById("close");
+    const half=Math.max(1,Math.ceil(need*.5));
+    const upd=()=>{const have=new Set(allWords(ta.value));const n=keys.filter(k=>have.has(k)).length;
+      document.getElementById("tm").style.width=Math.min(100,n/need*100)+"%";
+      document.getElementById("tc").textContent=n>=need?"Good to go":n>=half?`${n}/${need} key words · close enough unlocked`:`${n}/${need} key words`;
+      btn.disabled=n<need; cl.disabled=n<half; cl.hidden=n>=need};
+    cl.onclick=()=>grade(false);
+    ta.addEventListener("input",upd);
+    ta.addEventListener("paste",e=>e.preventDefault());
+    ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(!btn.disabled)btn.click()}});
+    btn.onclick=()=>grade(false);
+    upd();ta.focus();
+  } else if(S_.flipped){
+    again.onclick=()=>{S_.typing=true;renderStudy()}; got.onclick=()=>grade(true);
+  } else flip.onclick=()=>{S_.flipped=true;renderStudy()};
+}
+function grade(ok){
+  const c=S_.queue.shift();S_.flipped=false;S_.typing=false;
+  if(ok){store[c.id]=Math.max(lvl(c.id),1);S_.done++;S_.batch.push(c)}
+  else{store[c.id]=Math.min(lvl(c.id),1)||1;S_.queue.splice(Math.min(3,S_.queue.length),0,c)}
+  save();
+  if(S_.batch.length>=CHECK_EVERY) return startCheck(S_.batch.splice(0),S_.label,false);
+  renderStudy();
+}
+function finishStudy(){
+  clearSession();
+  app.innerHTML=`<div class="checkin-banner">Deck complete</div>
+  <h2>${esc(S_.label)}</h2><p>You worked through all ${S_.total} cards and passed every check-in along the way.</p>
+  <div class="row"><button class="btn" id="h">Back to topics</button></div>`;
+  h.onclick=home;
+}
+
+// ---------- check-in quiz ----------
+function makeQ(c){
+  const other=x=>x.id!==c.id&&x.a!==c.a;
+  let pool=byTopic(c.t).filter(other);
+  if(c.t==="regs") pool=pool.filter(x=>isRegNum(x.a)===isRegNum(c.a));
+  const d=[];
+  for(const x of [...shuffle(pool),...shuffle(ALL.filter(y=>y.t!==c.t&&other(y)))]){
+    if(!d.includes(x.a))d.push(x.a);
+    if(d.length===3)break;
+  }
+  return {c,opts:shuffle([c.a,...d])};
+}
+function startCheck(cards,label,standalone,last){
+  const items=shuffle(cards).slice(0,Math.min(cards.length,standalone?10:4));
+  const resume=S_.mode==="study"?S_:null;
+  S_={mode:"check",label,qs:items.map(makeQ),i:0,right:0,missed:[],standalone,resume,last,answered:null};
+  renderCheck();
+}
+function renderCheck(){
+  const q=S_.qs[S_.i], t=TOPICS.find(x=>x.id===q.c.t), a=S_.answered;
+  app.innerHTML=`
+  <button class="back" id="quit">← All topics</button>
+  <div class="checkin-banner">Check-in · ${S_.i+1} of ${S_.qs.length}</div>
+  <div class="card" style="min-height:0">
+    <div class="reg">${esc(t.name)}</div>
+    <div class="q">${esc(q.c.q)}</div>
+  </div>
+  <div class="opts">${q.opts.map((o,k)=>{let cls="";if(a!==null){if(o===q.c.a)cls="right";else if(k===a)cls="wrong"}
+    return `<button class="opt ${cls}" data-k="${k}" ${a!==null?"disabled":""}><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`}).join("")}</div>
+  ${a!==null?`<div class="feedback ${q.opts[a]===q.c.a?"ok":"no"}">${q.opts[a]===q.c.a?"Correct.":"Not quite. This card goes back in your stack."}</div>
+  <button class="btn" id="next">${S_.i+1<S_.qs.length?"Next question":"See results"}</button>`:""}`;
+  quit.onclick=home;
+  if(a===null) app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  else next.onclick=()=>{S_.i++;S_.answered=null;S_.i<S_.qs.length?renderCheck():checkResults()};
+}
+function answer(k){
+  const q=S_.qs[S_.i];S_.answered=k;
+  if(q.opts[k]===q.c.a){S_.right++;store[q.c.id]=Math.min(lvl(q.c.id)+1,3)}
+  else{S_.missed.push(q.c);store[q.c.id]=1}
+  save();renderCheck();
+}
+function checkResults(){
+  const n=S_.qs.length, r=S_.right, missed=S_.missed, resume=S_.resume, standalone=S_.standalone;
+  if(resume) missed.forEach(c=>resume.queue.splice(Math.min(2,resume.queue.length),0,c)), resume.done-=missed.length;
+  const verdict=r===n?"Locked in.":r>=n-1?"Solid. Clean up the miss.":"Go back over these before moving on.";
+  app.innerHTML=`<div class="checkin-banner">Check-in results</div>
+  <div><div class="score">${r}/${n}</div><p>${verdict}</p></div>
+  ${missed.length?`<div class="missed">${missed.map(c=>`<div><b>${esc(c.q)}</b>${esc(c.a)}</div>`).join("")}</div>`:""}
+  <div class="row">${resume?`<button class="btn" id="cont">${resume.queue.length?"Keep studying":"Finish"}</button>`:`<button class="btn" id="again2">Another check-in</button>`}
+  <button class="btn ghost" id="h">All topics</button></div>`;
+  h.onclick=home;
+  if(resume) cont.onclick=()=>{S_=resume;renderStudy()};
+  else again2.onclick=()=>{const pool=shuffle(ALL.filter(c=>lvl(c.id)>=1)).slice(0,10);startCheck(pool.length>=4?pool:shuffle(ALL).slice(0,10),"Mixed check-in",true)};
+}
+
+// ---------- study partner ----------
+/*AI-BEGIN*/
+// ---------- AI grader (standalone build) ----------
+// The Study Partner and mock board call SAMPLE(prompt) for text and SAMPLE.json(prompt) for a graded answer.
+// Here those calls go to a free AI service the viewer picks in "AI grader settings".
+const AIKEY="boardprep.ai";
+let AICFG={provider:"free",geminiKey:"",geminiModel:"",url:"",key:"",model:""};
+try{Object.assign(AICFG,JSON.parse(localStorage.getItem(AIKEY)||"{}"))}catch(e){}
+const saveAI=()=>{try{localStorage.setItem(AIKEY,JSON.stringify(AICFG))}catch(e){}};
+const PROVIDERS={
+  free:{name:"Free AI, no sign-up",desc:"Works right away. Uses free public AI services, which can be slow or busy at times."},
+  gemini:{name:"Google Gemini, with a free key",desc:"The most dependable choice. You paste in a free key from Google AI Studio (Google account, no payment card)."},
+  custom:{name:"Another AI service",desc:"Any OpenAI-compatible service, such as Groq or OpenRouter, with your own key."},
+  off:{name:"Off",desc:"No AI. You see the guide's answer and grade yourself."}
+};
+// Keyless services, tried in order. Each speaks the OpenAI chat format.
+const FREE=[
+  {name:"LLM7",chat:"https://api.llm7.io/v1/chat/completions",models:"https://api.llm7.io/v1/models",key:"unused",fallback:"gpt-4.1-nano-2025-04-14"},
+  {name:"Pollinations",chat:"https://text.pollinations.ai/openai",models:"",key:"",fallback:"openai"}
+];
+const GEMINI="https://generativelanguage.googleapis.com/v1beta";
+const GEMINI_FALLBACK=["gemini-3.5-flash-lite","gemini-3.8-flash","gemini-3.1-flash-lite","gemini-3.6-flash","gemini-2.5-flash"];
+const NOT_CHAT=/embed|image|audio|tts|whisper|speech|transcri|guard|rerank|moderat|vision|live|veo|imagen|lyria/i;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const hostOf=u=>{try{return new URL(u).host}catch(e){return "the AI service"}};
+
+async function http(url,opts){
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),45000);
+  let r;
+  try{r=await fetch(url,{...opts,signal:ctl.signal})}
+  catch(e){throw {code:"network",message:"Couldn't reach "+hostOf(url)}}
+  finally{clearTimeout(timer)}
+  if(r.ok){try{return await r.json()}catch(e){throw {code:"http",message:hostOf(url)+" sent an answer that couldn't be read"}}}
+  let body="";try{body=(await r.text()).slice(0,300)}catch(e){}
+  if(r.status===429)throw {code:"rate_limited",retry:parseFloat(r.headers.get("retry-after"))||0};
+  if(r.status===401||r.status===403||(r.status===400&&/api[ _-]?key/i.test(body)))throw {code:"bad_key"};
+  throw {code:"http",status:r.status,message:hostOf(url)+" answered with error "+r.status};
+}
+async function oaModels(url,key){
+  const h={};if(key)h.authorization="Bearer "+key;
+  const j=await http(url,{headers:h});
+  return (Array.isArray(j)?j:j.data||[]).map(m=>typeof m==="string"?m:m&&(m.id||m.name)).filter(s=>typeof s==="string"&&!NOT_CHAT.test(s));
+}
+async function oaChat(url,key,model,prompt){
+  const h={"content-type":"application/json"};if(key)h.authorization="Bearer "+key;
+  const j=await http(url,{method:"POST",headers:h,body:JSON.stringify({model,messages:[{role:"user",content:prompt}],temperature:0.2})});
+  const c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+  const text=typeof c==="string"?c:Array.isArray(c)?c.map(p=>p&&p.text||"").join(""):"";
+  if(!text.trim())throw {code:"http",message:hostOf(url)+" sent an empty answer"};
+  return text;
+}
+// Small, fast chat models first. The list of names changes often, so ask the service what it has.
+async function pickModel(p){
+  if(p.model)return p.model;
+  let ids=[];
+  if(p.models){try{ids=await oaModels(p.models,p.key)}catch(e){ids=[]}}
+  const want=[/gpt-4\.1-nano/i,/gpt-4o-mini/i,/gpt-5.*(nano|mini)/i,/nano|mini|flash|small|fast|instant/i];
+  p.model=want.map(re=>ids.find(id=>re.test(id))).find(Boolean)||ids[0]||p.fallback;
+  return p.model;
+}
+let freeStart=0;
+async function freeChat(prompt){
+  let worst=null;
+  for(let k=0;k<FREE.length;k++){
+    const idx=(freeStart+k)%FREE.length, p=FREE[idx];
+    try{
+      let text;
+      try{text=await oaChat(p.chat,p.key,await pickModel(p),prompt)}
+      catch(e){
+        // An unknown model name is the usual cause of a 400 or 404, so try the documented one once.
+        if(e&&e.code==="http"&&(e.status===400||e.status===404)&&p.model!==p.fallback){p.model=p.fallback;text=await oaChat(p.chat,p.key,p.model,prompt)}
+        else throw e;
+      }
+      freeStart=idx; AI.last=p.name+" ("+p.model+")";
+      return text;
+    }catch(e){if(!worst||(e&&e.code==="rate_limited"))worst=e}
+  }
+  throw worst||{code:"network"};
+}
+async function geminiModels(key){
+  const j=await http(GEMINI+"/models?pageSize=200",{headers:{"x-goog-api-key":key}});
+  const ids=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>String(m.name||"").replace(/^models\//,""))
+    .filter(id=>/^gemini-[\d.]+-flash(-lite)?$/.test(id));
+  const ver=id=>parseFloat(id.split("-")[1])||0;
+  const lite=ids.filter(id=>/lite$/.test(id)).sort((a,b)=>ver(b)-ver(a)), flash=ids.filter(id=>!/lite$/.test(id)).sort((a,b)=>ver(b)-ver(a));
+  return [...lite,...flash];
+}
+async function geminiOnce(key,model,prompt){
+  const j=await http(GEMINI+"/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},
+    body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:0.2}})});
+  const parts=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[];
+  const text=parts.filter(p=>p&&!p.thought&&typeof p.text==="string").map(p=>p.text).join("");
+  if(!text.trim())throw {code:"http",message:"Gemini sent an empty answer"};
+  return text;
+}
+let gemTried=null;
+async function geminiChat(prompt){
+  const key=(AICFG.geminiKey||"").trim();
+  if(!key)throw {code:"bad_key",missing:true};
+  const set=(AICFG.geminiModel||"").trim();
+  if(set){const t=await geminiOnce(key,set,prompt);AI.last="Google Gemini ("+set+")";return t}
+  if(gemTried){try{const t=await geminiOnce(key,gemTried,prompt);AI.last="Google Gemini ("+gemTried+")";return t}catch(e){if(e&&(e.code==="bad_key"||e.code==="network"))throw e;gemTried=null}}
+  // Not every model is on the free plan, so walk the newest small models until one answers.
+  let list=[];try{list=await geminiModels(key)}catch(e){if(e&&(e.code==="bad_key"||e.code==="network"))throw e}
+  if(!list.length)list=GEMINI_FALLBACK;
+  let worst=null;
+  for(const m of list.slice(0,5)){
+    try{const t=await geminiOnce(key,m,prompt);gemTried=m;AI.last="Google Gemini ("+m+")";return t}
+    catch(e){if(e&&(e.code==="bad_key"||e.code==="network"))throw e;worst=e}
+  }
+  throw worst||{code:"http",message:"No Gemini model answered"};
+}
+const custom={chat:"",models:"",key:"",model:"",fallback:""};
+async function customChat(prompt){
+  const base=(AICFG.url||"").trim().replace(/\/+$/,"").replace(/\/chat\/completions$/,"");
+  if(!base)throw {code:"bad_key",missing:true};
+  const key=(AICFG.key||"").trim(), set=(AICFG.model||"").trim();
+  if(custom.chat!==base+"/chat/completions"||custom.key!==key||set!==custom.set){Object.assign(custom,{chat:base+"/chat/completions",models:base+"/models",key,model:set,set,fallback:set})}
+  const model=await pickModel(custom);
+  if(!model)throw {code:"http",message:"Type a model name in AI grader settings"};
+  const t=await oaChat(custom.chat,key,model,prompt);
+  AI.last=hostOf(base)+" ("+model+")";
+  return t;
+}
+function aiOnce(prompt){
+  const p=AICFG.provider;
+  if(p==="gemini")return geminiChat(prompt);
+  if(p==="custom")return customChat(prompt);
+  if(p==="free")return freeChat(prompt);
+  return Promise.reject({code:"not_granted"});
+}
+// One request at a time, with two patient retries when a free service says "too many requests".
+let aiChain=Promise.resolve();
+function aiCall(prompt){
+  const run=async()=>{
+    for(let a=0;;a++){
+      try{return await aiOnce(prompt)}
+      catch(e){
+        if(e&&e.code==="rate_limited"&&a<2){await sleep(Math.min(e.retry?e.retry*1000:6000*(a+1),20000));continue}
+        throw e;
+      }
+    }
+  };
+  const p=aiChain.then(run,run);
+  aiChain=p.catch(()=>{});
+  return p;
+}
+function parseJson(t){
+  t=String(t).trim().replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/,"").trim();
+  try{return JSON.parse(t)}catch(e){}
+  const a=t.indexOf("{"), b=t.lastIndexOf("}");
+  if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}
+  throw {code:"bad_json"};
+}
+function makeSample(){
+  const s=async(input,o)=>{const text=(await aiCall(input)).trim();if(o&&o.onText)o.onText({text,delta:text});return {text}};
+  s.json=async input=>{
+    try{return parseJson(await aiCall(input))}
+    catch(e){
+      if(!e||e.code!=="bad_json")throw e;
+      return parseJson(await aiCall(input+"\n\nReturn only the JSON object, with no other text."));
+    }
+  };
+  return s;
+}
+let SAMPLE=AICFG.provider==="off"?null:makeSample();
+const aiReady=async()=>SAMPLE;
+const PERM=new Set(["not_granted"]);
+const AI={name:"The AI grader",last:"",settings:aiSettings,
+  note:()=>AICFG.provider==="gemini"?"Google Gemini grades your answers, using your free key."
+    :AICFG.provider==="custom"?"Your own AI service grades your answers."
+    :"A free AI service grades your answers. No sign-up needed. It can be slow when it's busy.",
+  offNote:"AI grading is off, so you'll see the guide's answer and grade yourself.",
+  errHelp:"Reload the page. If it keeps happening, tell the person who shared this page with you."};
+function aiErrText(e){
+  const c=e&&e.code;
+  if(c==="bad_key")return e.missing?(AICFG.provider==="gemini"?"Paste your Gemini key first.":"Fill in the service's web address first."):"The service didn't accept that key. Check that you copied all of it.";
+  if(c==="rate_limited")return "The service is busy or at its free limit right now. Try again in a minute, or pick another option.";
+  if(c==="network")return "This device couldn't reach the service. Check your connection. Work and government networks often block these sites, so try home Wi-Fi or mobile data.";
+  if(c==="bad_json")return "The service answered, but not in a form this page can grade with. Try again, or pick another option.";
+  return (e&&e.message?e.message+". ":"The service answered with an error. ")+"Try again, or pick another option.";
+}
+function aiSettings(back){
+  const field=(id,label,val,ph,type)=>`<label class="eyebrow" for="${id}">${label}</label><input id="${id}" type="${type||"text"}" value="${esc(val||"")}" placeholder="${esc(ph||"")}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  app.innerHTML=`
+  <button class="back" id="quit">← Back</button>
+  <header class="top"><div><div class="eyebrow">Who grades your answers</div><h1>AI Grader</h1></div></header>
+  <p class="small">The Study Partner and the mock board send each question and the answer you type to an AI service, which grades it. Flashcards, check-ins, regulations, situationals and the card editor don't use AI.</p>
+  <div class="tpgrid aiopts" role="radiogroup" aria-label="AI grader">${Object.entries(PROVIDERS).map(([id,o])=>`<label class="tp"><input type="radio" name="aip" value="${id}" ${id===AICFG.provider?"checked":""}><span><b>${o.name}</b><span class="small" style="display:block">${o.desc}</span></span></label>`).join("")}</div>
+  <div id="aiGem" class="setopts aifields">
+    <p class="small">Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>: sign in, choose "Create API key", copy it, and paste it here.</p>
+    ${field("gKey","Gemini key",AICFG.geminiKey,"Paste your key","password")}
+    ${field("gModel","Model (optional)",AICFG.geminiModel,"Leave blank to pick one automatically")}
+  </div>
+  <div id="aiCus" class="setopts aifields">
+    ${field("cUrl","Web address of the service",AICFG.url,"https://api.groq.com/openai/v1")}
+    ${field("cKey","Key",AICFG.key,"Paste your key","password")}
+    ${field("cModel","Model (optional)",AICFG.model,"Leave blank to pick one automatically")}
+  </div>
+  <div class="row"><button class="btn" id="aiTest">Save and test</button></div>
+  <p id="aiMsg" class="feedback" hidden></p>
+  <div class="tip"><strong>Privacy.</strong> The questions and what you type as answers go to the service you pick, and free services may keep them. Don't type anything sensitive. Keys you paste are saved only in this browser.</div>`;
+  const g=id=>document.getElementById(id), radios=[...app.querySelectorAll('input[name="aip"]')];
+  const read=()=>{
+    AICFG.provider=(radios.find(r=>r.checked)||{}).value||"free";
+    AICFG.geminiKey=g("gKey").value.trim();AICFG.geminiModel=g("gModel").value.trim();
+    AICFG.url=g("cUrl").value.trim();AICFG.key=g("cKey").value.trim();AICFG.model=g("cModel").value.trim();
+    gemTried=null;saveAI();
+    SAMPLE=AICFG.provider==="off"?null:makeSample();
+  };
+  const show=()=>{const p=(radios.find(r=>r.checked)||{}).value;g("aiGem").hidden=p!=="gemini";g("aiCus").hidden=p!=="custom";g("aiTest").textContent=p==="off"?"Save":"Save and test"};
+  radios.forEach(r=>r.onchange=()=>{show();read();g("aiMsg").hidden=true});
+  show();
+  g("quit").onclick=()=>{read();back()};
+  g("aiTest").onclick=async()=>{
+    read();
+    const msg=g("aiMsg"), btn=g("aiTest");
+    msg.hidden=false;msg.className="feedback";
+    if(AICFG.provider==="off"){msg.className="feedback ok";msg.textContent="Saved. AI grading is off.";return}
+    msg.textContent="Testing. This can take up to a minute.";btn.disabled=true;
+    try{
+      const r=await SAMPLE.json('Reply with only this JSON and nothing else: {"ok":true}');
+      if(!g("aiMsg"))return;
+      if(!r||r.ok!==true)throw {code:"bad_json"};
+      msg.className="feedback ok";msg.textContent="Working. Answered by "+AI.last+".";
+    }catch(e){
+      if(!g("aiMsg"))return;
+      msg.className="feedback no";msg.textContent=aiErrText(e);
+    }
+    btn.disabled=false;
+  };
+  window.scrollTo(0,0);
+}
+/*AI-END*/
+// A board answer should open with the title of the member who asked the question.
+const TITLE_BY={"Sergeant Major":/^\W*(command sergeant major|sergeant major|sgm|csm)\b/i,"First Sergeant":/^\W*(first sergeant|1st sergeant|1sg)\b/i,"Master Sergeant":/^\W*(master sergeant|msg)\b/i};
+const TOUCH=matchMedia("(pointer: coarse)").matches;
+// True while the Study Partner session that started a request is still the one on screen.
+const live=ps=>PS===ps&&!!document.getElementById("chat");
+const BOARD=[{role:"Board President",title:"Sergeant Major"},{role:"Board Member",title:"First Sergeant"},{role:"Board Member",title:"Master Sergeant"}];
+const VLABEL={correct:"Got it",partial:"Partly",incorrect:"Missed"};
+let PS=null, PREF={mode:"coach",topics:[],sit:true};
+try{const p=JSON.parse(localStorage.getItem("boardprep.pref")||"null");if(p){PREF.mode=p.mode||PREF.mode;PREF.sit=p.sit!==false;PREF.topics=(p.topics||[]).filter(id=>TOPICS.some(t=>t.id===id))}}catch(e){}
+const savePref=()=>{try{localStorage.setItem("boardprep.pref",JSON.stringify(PREF))}catch(e){}};
+const mkQ=c=>({kind:"q",card:c,answers:[],tries:0,push:""});
+const mkS=s=>({kind:"sit",sit:s,answers:[],tries:0,push:""});
+const topicOf=it=>TOPICS.find(t=>t.id===(it.kind==="q"?it.card.t:it.sit[0]));
+const refOf=it=>it.kind==="q"?it.card.a:it.sit[2].join("; ");
+const lowerFirst=q=>/^(What|Who|How|Can|Is|Are|Does|Do|When|Why|Where|Which|Give|True|Max|Minimum|Examples|For)\b/.test(q)?q[0].toLowerCase()+q.slice(1):q;
+
+function partnerSetup(){
+  app.innerHTML=`
+  <button class="back" id="quit">← All topics</button>
+  <header class="top"><div><div class="eyebrow">Question and answer</div><h1>Study Partner</h1></div></header>
+  <div class="seg" role="group" aria-label="Mode"><button id="mCoach">Coach</button><button id="mBoard">Mock board</button></div>
+  <p id="mdesc"></p>
+  <div id="coachOpts" class="setopts">
+    <div class="progress"><span class="eyebrow" id="tpCount">Topics</span><span class="row" style="gap:14px"><button class="back" id="tpAll">Select all</button><button class="back" id="tpNone">Clear</button></span></div>
+    <div class="tpgrid" role="group" aria-label="Topics to study">${TOPICS.map(t=>`<label class="tp"><input type="checkbox" value="${t.id}"><span>${esc(t.name)}</span><span class="pct">${topicPct(t.id)}%</span></label>`).join("")}</div>
+    <label class="check"><input type="checkbox" id="withSit"> Mix in situationals for these topics</label>
+  </div>
+  <button class="btn" id="go">Start session</button>
+  <p class="small" id="aiNote"></p>
+  ${AI.settings?`<button class="back" id="aiCfg">AI grader settings</button>`:""}`;
+  quit.onclick=home;
+  const ws=document.getElementById("withSit"), boxes=[...app.querySelectorAll(".tp input")];
+  ws.checked=PREF.sit;
+  boxes.forEach(b=>b.checked=PREF.topics.includes(b.value));
+  const updTp=()=>{const n=boxes.filter(b=>b.checked).length;
+    tpCount.textContent=n===0?"Topics: none picked, so you'll get all of them":n===boxes.length?"Topics: all":`Topics: ${n} picked`};
+  boxes.forEach(b=>b.onchange=updTp);
+  tpAll.onclick=()=>{boxes.forEach(b=>b.checked=true);updTp()};
+  tpNone.onclick=()=>{boxes.forEach(b=>b.checked=false);updTp()};
+  updTp();
+  const setMode=m=>{PREF.mode=m;mCoach.setAttribute("aria-pressed",m==="coach");mBoard.setAttribute("aria-pressed",m==="board");
+    coachOpts.hidden=m!=="coach";
+    mdesc.textContent=m==="coach"?"Your partner asks one question at a time. After each answer you get feedback and the guide's answer, and you can ask follow-up questions. Anything you miss comes back later in the session."
+      :"10 questions from three board members: chain of command, regulations, knowledge and 2 situationals. Open each answer with the asker's title. You get no feedback until the debrief at the end."};
+  mCoach.onclick=()=>setMode("coach"); mBoard.onclick=()=>setMode("board"); setMode(PREF.mode);
+  go.onclick=()=>{PREF.topics=boxes.filter(b=>b.checked).map(b=>b.value);PREF.sit=ws.checked;savePref();startPartner()};
+  aiNote.textContent=AI.note();
+  if(AI.settings) aiCfg.onclick=()=>AI.settings(partnerSetup);
+  aiReady().then(s=>{const n=document.getElementById("aiNote");if(!s&&n)n.textContent=AI.offNote});
+  window.scrollTo(0,0);
+}
+function coachItems(topics,withSit){
+  const pick=topics&&topics.length?topics:TOPICS.map(t=>t.id);
+  // weakest cards first within each topic, then take turns across topics so the mix stays even
+  const piles=pick.map(id=>shuffle(byTopic(id)).sort((a,b)=>lvl(a.id)-lvl(b.id))).filter(p=>p.length);
+  const chosen=[];
+  for(let r=0;chosen.length<15&&piles.some(p=>r<p.length);r++) piles.forEach(p=>{if(r<p.length&&chosen.length<15)chosen.push(p[r])});
+  const qs=shuffle(chosen).map(mkQ);
+  const sits=withSit?shuffle(S.filter(s=>pick.includes(s[0]))).map(mkS):[];
+  if(!qs.length) return sits.slice(0,8);
+  const out=[];let k=0;
+  qs.forEach((q,i)=>{out.push(q);if(i%4===3&&k<sits.length)out.push(sits[k++])});
+  if(k===0&&sits.length)out.push(sits[0]);
+  return out;
+}
+function boardItems(){
+  const pick=(a,n)=>shuffle(a).slice(0,n);
+  const know=shuffle([...pick(byTopic("regs"),1),...pick(ALL.filter(c=>c.t!=="coc"&&c.t!=="regs"),6)]).map(mkQ);
+  const sits=pick(S,2).map(mkS);
+  return [...pick(byTopic("coc"),1).map(mkQ),...know.slice(0,3),sits[0],...know.slice(3),sits[1]];
+}
+function startPartner(){
+  const board=PREF.mode==="board";
+  PS={board,items:board?boardItems():coachItems(PREF.topics,PREF.sit),i:0,phase:"answer",results:[],titles:0,asked:0};
+  partnerUI("");
+  if(board) bubble("them","Board President · Sergeant Major","Sergeant, take your seat. The board will begin. Address each question to the board member who asks it.");
+  askCurrent();
+}
+function partnerUI(chatHtml){
+  app.innerHTML=`
+  <div class="progress"><button class="back" id="saveExit">← Save and exit</button><button class="back" id="quit">End session</button></div>
+  <div class="progress"><span class="eyebrow">${PS.board?"Mock board":"Study Partner"}</span><span class="eyebrow" id="pcount"></span></div>
+  <div class="track"><i id="pbar" style="width:0%"></i></div>
+  ${PS.board?`<div class="checkin-banner">Mock board in session</div>`:""}
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="composer">
+    <textarea id="ans" rows="3" autocomplete="off"></textarea>
+    <div class="row" id="cbtns"></div>
+  </div>`;
+  chat.innerHTML=chatHtml||"";
+  chat.querySelectorAll(".thinking").forEach(d=>d.remove());
+  saveExit.onclick=()=>{savePartner();home()};
+  quit.onclick=()=>{if(quit.dataset.armed){clearSession();PS.board?home():finishCoach()}else{quit.dataset.armed=1;quit.textContent="Tap again to end"}};
+  ans.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();const b=cbtns.querySelector("[data-enter]");if(b&&!b.disabled)b.click()}});
+  toBottom();
+}
+function toBottom(){requestAnimationFrame(()=>{
+  const smooth=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+  window.scrollTo({top:document.documentElement.scrollHeight,behavior:smooth});
+  // In app views the page may not scroll itself, so also ask the host to bring the latest message into view
+  const c=document.getElementById("cbtns")||(document.getElementById("chat")||{}).lastElementChild;
+  try{c&&c.scrollIntoView({block:"end",behavior:smooth})}catch(e){}
+})}
+function bubble(kind,who,text){
+  const d=document.createElement("div");d.className="bub "+kind;
+  if(who){const w=document.createElement("div");w.className="who";w.textContent=who;d.append(w)}
+  const p=document.createElement("div");p.className="txt";p.textContent=text;d.append(p);
+  chat.append(d);toBottom();return p;
+}
+function thinking(label){const d=document.createElement("div");d.className="bub them thinking";d.innerHTML=`<div class="who">${esc(label)}</div><div class="dots"><i></i><i></i><i></i></div>`;chat.append(d);toBottom();return d}
+function speaker(){return PS.board?BOARD[PS.i%3]:null}
+function askerLabel(it){const sp=speaker();return sp?`${sp.role} · ${sp.title}`:`Partner · ${topicOf(it).name}`}
+function askCurrent(){
+  const it=PS.items[PS.i];
+  pcount.textContent=`Question ${PS.i+1} of ${PS.items.length}`;
+  pbar.style.width=(PS.i/PS.items.length*100)+"%";
+  const text=PS.board?(it.kind==="q"?"Sergeant, "+lowerFirst(it.card.q):"Sergeant, here is your situation. "+it.sit[1]+" What are you doing?")
+    :(it.kind==="q"?it.card.q:"Situational: "+it.sit[1]+" What do you do?");
+  bubble("them",askerLabel(it),text);
+  setComposer("answer");
+}
+function setComposer(phase){
+  PS.phase=phase;
+  savePartner();
+  const it=PS.items[PS.i], busy=phase==="busy";
+  ans.disabled=busy||phase==="self";
+  ans.placeholder=phase==="graded"?"Ask your partner something about this (optional)":PS.board?`Start with "${speaker().title}, …"`:"Type your answer";
+  let h="";
+  if(phase==="answer"||phase==="push") h=`<button class="btn" id="send" data-enter>Answer</button>${!PS.board?`<button class="btn ghost" id="idk">I don't know</button>`:""}${PS.failed&&!PS.board?`<button class="btn ghost" id="selfBtn">Grade it myself</button>`:""}`;
+  else if(phase==="graded") h=`<button class="btn" id="nxt">${PS.i+1<PS.items.length?"Next question":"Finish"}</button>${PS.canOverride&&!PS.board?`<button class="btn ghost" id="countIt">Count it</button>`:""}<button class="btn ghost" id="askb" data-enter>Ask</button>`;
+  else if(phase==="self") h=`<button class="btn bad" data-v="incorrect">Missed</button><button class="btn ghost" data-v="partial">Partly</button><button class="btn good" data-v="correct">Had it</button>`;
+  cbtns.innerHTML=h;
+  const q=id=>document.getElementById(id);
+  if(q("send")) q("send").onclick=submit;
+  if(q("idk")) q("idk").onclick=()=>{ans.value="";dontKnow()};
+  if(q("nxt")) q("nxt").onclick=nextQ;
+  if(q("askb")) q("askb").onclick=askPartner;
+  if(q("countIt")) q("countIt").onclick=overrideGrade;
+  if(q("selfBtn")) q("selfBtn").onclick=gradeMyself;
+  cbtns.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;applyGrade(it,{verdict:v,feedback:"",missing:[]},true)});
+  // On a phone, focusing the box opens the keyboard over the question, so leave that to the user's tap.
+  if(!busy&&phase!=="self"&&!TOUCH) try{ans.focus({preventScroll:true})}catch(e){}
+}
+function submit(){
+  const text=ans.value.trim(); if(!text) return;
+  const it=PS.items[PS.i]; ans.value="";
+  bubble("me","You",text); it.answers.push(text);
+  if(PS.board&&PS.phase==="answer"){PS.asked++; if(TITLE_BY[speaker().title].test(text))PS.titles++}
+  if(PS.board) return boardAnswer(it);
+  coachGrade(it);
+}
+function dontKnow(){
+  const it=PS.items[PS.i]; bubble("me","You","I don't know."); it.answers.push("I don't know");
+  if(PS.phase==="push") return coachGrade(it);
+  applyGrade(it,{verdict:"incorrect",feedback:"No problem. Read the answer below, say it out loud once, and it will come back in a few questions.",missing:[]});
+}
+function gradeMyself(){
+  const it=PS.items[PS.i], text=ans.value.trim()||"(no answer typed)";
+  ans.value=""; bubble("me","You",text); it.answers.push(text);
+  PS.failed=false; showRef(it); setComposer("self");
+}
+function gradePrompt(it,board){
+  const t=topicOf(it);
+  const who=board?"You are the president of an Army NCO promotion board, grading a Sergeant's answer for a private debrief after the board.":"You are a patient, direct senior NCO acting as a study partner for an Army Sergeant preparing for a promotion board.";
+  if(it.kind==="q"){
+    return `${who}
+
+Topic: ${t.name} (${t.reg})
+Question: ${it.card.q}
+Reference answer from the Sergeant's study guide: ${it.card.a}${it.card.v?"\n(The guide marks this answer as needing verification.)":""}
+Sergeant's answer: ${it.answers[it.answers.length-1]}
+
+How to grade: the Sergeant answers from memory in their own words. Give credit for the right idea; exact wording does not matter. Ignore spelling, capitalization, and a board courtesy at the start such as "Sergeant Major, ...". "correct" = every key point of the reference is there and nothing stated is wrong. "partial" = some key points are there, or the answer is vague. "incorrect" = wrong, misses the main point, or says they don't know. Names and numbers (regulation numbers, days, scores, ranks, forms) must be exactly right to count. If the reference itself looks outdated or wrong, still grade against it but say so in one short sentence.
+
+Reply with only JSON in this shape:
+{"verdict":"correct|partial|incorrect","feedback":"1 to 3 short sentences spoken to the Sergeant: what they got right, plus the correct information for anything wrong or missing","missing":["each key point they missed, a few words each"]}`;
+  }
+  const r1=it.answers.length<2;
+  return `${who}
+
+This is a board situational question.
+Situation: ${it.sit[1]}
+Topic and regulation: ${t.name} (${t.reg})
+Points a strong answer usually covers (suggested by a study aid, not doctrine):
+${it.sit[2].map(p=>"- "+p).join("\n")}
+${r1?`Sergeant's answer: ${it.answers[0]}`:`Sergeant's first answer: ${it.answers[0]}\nFollow-up question from the board: ${it.push}\nSergeant's answer to the follow-up: ${it.answers[1]}`}
+
+Judge it the way an experienced NCO on a board would: does the answer take care of the Soldier, use the right channels (chain of command, the right program or agency), act with integrity, and cite the right regulation? Credit sound judgment even when it differs from the suggested points. "correct" = a strong, complete answer. "partial" = right direction with real gaps. "incorrect" = wrong actions or no real plan.
+${r1?'If an important part is weak or missing, write ONE short, realistic follow-up a board member would ask to press on it (for example: "What if your Soldier begs you not to tell anyone?"). If the answer is complete, set "pushback" to "".':'Grade both answers together and set "pushback" to "".'}
+
+Reply with only JSON in this shape:
+{"verdict":"correct|partial|incorrect","feedback":"2 to 4 short sentences spoken to the Sergeant: what was strong and what a stronger answer adds","missing":["key gaps, a few words each"],"pushback":""}`;
+}
+async function callGrade(it,board){
+  await aiReady();
+  if(!SAMPLE) throw {code:"not_granted"};
+  const g=await SAMPLE.json(gradePrompt(it,board),{modelTier:"quick"});
+  const v=["correct","partial","incorrect"].includes(g&&g.verdict)?g.verdict:"partial";
+  return {verdict:v,feedback:String(g&&g.feedback||""),missing:Array.isArray(g&&g.missing)?g.missing.map(String).filter(Boolean).slice(0,5):[],pushback:String(g&&g.pushback||"").trim()};
+}
+function errText(e){
+  if(e&&e.code==="rate_limited")return "The AI grader is at its usage limit for now. Wait a bit and press Answer again, or grade this one yourself.";
+  if(e&&e.code==="bad_key")return "The AI service didn't accept the key. Check AI grader settings, or grade this one yourself.";
+  if(e&&e.code==="network")return "I couldn't reach the AI grader. Check your connection and press Answer again, or grade this one yourself.";
+  return "I couldn't grade that one. Press Answer to try again, or grade it yourself.";
+}
+async function coachGrade(it){
+  const ps=PS; PS.failed=false;
+  setComposer("busy");
+  const th=thinking("Partner");
+  try{
+    const g=await callGrade(it,false);
+    if(!live(ps))return; // the user left this session while it was grading
+    th.remove();
+    if(it.kind==="sit"&&it.answers.length===1&&g.pushback){
+      it.push=g.pushback; bubble("them","Partner · follow-up",g.pushback); setComposer("push"); return;
+    }
+    applyGrade(it,g);
+  }catch(e){
+    if(!live(ps))return;
+    th.remove();
+    if(PERM.has(e&&e.code)){SAMPLE=null;bubble("note",null,"AI grading is off, so grade yourself against the guide's answer.");showRef(it);setComposer("self");return}
+    const last=it.answers.pop(); ans.value=last; bubble("note",null,errText(e)); PS.failed=true; setComposer(it.answers.length?"push":"answer");
+  }
+}
+function showRef(it){
+  const d=document.createElement("div");d.className="bub fb ref";
+  d.innerHTML=`<div class="who">${it.kind==="q"?"Guide answer":"Points to hit (suggested)"}</div>`+(it.kind==="q"?`<div class="txt">${esc(it.card.a)}</div>${it.card.v?`<span class="verify">${VERIFY_NOTE}</span>`:""}`:`<ul class="points">${it.sit[2].map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`);
+  chat.append(d);toBottom();
+}
+function applyGrade(it,g,self){
+  if(!self){
+    const d=document.createElement("div");d.className="bub fb "+g.verdict;
+    d.innerHTML=`<div class="who"><span class="chip ${g.verdict}">${VLABEL[g.verdict]}</span></div>${g.feedback?`<div class="txt">${esc(g.feedback)}</div>`:""}${g.missing.length?`<div class="eyebrow" style="margin-top:8px">Missed</div><ul class="points">${g.missing.map(m=>`<li>${esc(m)}</li>`).join("")}</ul>`:""}`;
+    chat.append(d);
+    showRef(it);
+  }
+  if(it.kind==="q"){
+    if(g.verdict==="correct")store[it.card.id]=Math.min(Math.max(lvl(it.card.id),1)+1,3);
+    else store[it.card.id]=1;
+    save();
+  }
+  PS.results.push({it,g});
+  PS.canOverride=g.verdict!=="correct"; PS.rq=-1;
+  if(g.verdict!=="correct"&&it.tries<2){
+    PS.rq=Math.min(PS.i+4,PS.items.length);
+    PS.items.splice(PS.rq,0,{...it,answers:[],push:"",tries:it.tries+1});
+    bubble("note",null,"This one comes back in a few questions.");
+  }
+  it.chat=[];
+  setComposer("graded");
+}
+async function askPartner(){
+  const q=ans.value.trim(); if(!q) return;
+  const it=PS.items[PS.i], ps=PS; ans.value="";
+  bubble("me","You",q);
+  await aiReady();
+  if(!live(ps))return;
+  if(!SAMPLE){bubble("note",null,AI.name+" isn't available here, so follow-up questions are off. Check the regulation listed on the card.");return}
+  const last=PS.results[PS.results.length-1];
+  const prior=(it.chat||[]).map(x=>`Sergeant asked: ${x.q}\nYou answered: ${x.a}`).join("\n\n");
+  const prompt=`You are a senior NCO study partner helping an Army Sergeant prepare for a promotion board. Answer the Sergeant's question in 2 to 5 short, plain sentences. Be accurate; if you are not sure something reflects current Army policy, say so and name the regulation to check. Speak to them directly. No headings or lists unless they ask.
+
+The question they were just asked: ${it.kind==="q"?it.card.q:it.sit[1]}
+Guide answer / points: ${refOf(it)}
+Their answer: ${it.answers.join(" / ")}
+Your feedback to them: ${last&&last.g.feedback||""}
+${prior?"\nEarlier follow-ups:\n"+prior+"\n":""}
+Their question now: ${q}`;
+  setComposer("busy");
+  const th=thinking("Partner"); let p=null;
+  try{
+    const r=await SAMPLE(prompt,{modelTier:"quick",cache:false,onText:({text})=>{if(!live(ps))return;if(!p){th.remove();p=bubble("them","Partner","")}p.textContent=text}});
+    if(!live(ps))return;
+    if(!p){th.remove();bubble("them","Partner",r.text)}
+    (it.chat=it.chat||[]).push({q,a:r.text});
+  }catch(e){
+    if(!live(ps))return;
+    th.remove(); if(p&&e&&e.text)p.textContent=e.text;
+    if(PERM.has(e&&e.code)){SAMPLE=null;bubble("note",null,AI.name+" isn't available here, so follow-up questions are off.")}
+    else if(!(e&&e.text)){ans.value=q;bubble("note",null,e&&e.code==="rate_limited"?"The AI grader is at its usage limit for now. Try again later.":"I couldn't answer that. Press Ask to try again.")}
+  }
+  setComposer("graded");
+}
+function overrideGrade(){
+  const it=PS.items[PS.i], last=PS.results[PS.results.length-1];
+  if(last) last.g={...last.g,verdict:"correct",overridden:true};
+  if(PS.rq>PS.i&&PS.rq<PS.items.length) PS.items.splice(PS.rq,1);
+  if(it&&it.kind==="q"){store[it.card.id]=Math.min(Math.max(lvl(it.card.id),1)+1,3);save()}
+  PS.canOverride=false; PS.rq=-1;
+  bubble("note",null,"Counted as correct. It won't come back this session.");
+  pcount.textContent=`Question ${PS.i+1} of ${PS.items.length}`;
+  setComposer("graded");
+}
+function nextQ(){PS.canOverride=false;PS.rq=-1;PS.i++; PS.i<PS.items.length?askCurrent():finishCoach()}
+function finishCoach(){
+  clearSession();
+  const first=PS.results.filter(r=>r.it.tries===0);
+  const n=v=>first.filter(r=>r.g.verdict===v).length;
+  const lastBy=new Map();PS.results.forEach(r=>lastBy.set(r.it.kind==="q"?r.it.card.id:r.it.sit[1],r));
+  const still=[...lastBy.values()].filter(r=>r.g.verdict!=="correct");
+  app.innerHTML=`<div class="checkin-banner">Session complete</div>
+  <div class="stats"><div class="stat"><b>${n("correct")}</b><span>got it first try</span></div><div class="stat"><b>${n("partial")}</b><span>partly</span></div><div class="stat"><b>${n("incorrect")}</b><span>missed</span></div></div>
+  ${still.length?`<h2>Still shaky</h2><div class="missed">${still.map(r=>`<div><b>${esc(r.it.kind==="q"?r.it.card.q:r.it.sit[1])}</b>${esc(refOf(r.it))}</div>`).join("")}</div>`:PS.results.length?`<p>Everything you missed, you got right the second time.</p>`:""}
+  <div class="row"><button class="btn" id="again3">Another session</button><button class="btn ghost" id="h">All topics</button></div>`;
+  again3.onclick=startPartner; h.onclick=home; window.scrollTo(0,0);
+}
+// board
+async function boardAnswer(it){
+  const sp=speaker(), ps=PS;
+  if(it.kind==="sit"&&it.answers.length===1){
+    setComposer("busy"); const th=thinking(`${sp.role} · ${sp.title}`);
+    let g=null; try{g=await callGrade(it,true)}catch(e){g=null}
+    if(!live(ps))return;
+    th.remove();
+    if(g&&g.pushback){it.push=g.pushback;bubble("them",`${sp.role} · ${sp.title}`,g.pushback);setComposer("push");return}
+    PS.results.push({it,p:Promise.resolve(g),g});
+  } else {const o={it,p:callGrade(it,true).catch(()=>null)};o.p.then(g=>{o.g=g;if(PS&&PS.results.includes(o))savePartner()});PS.results.push(o)}
+  bubble("note",null,["Very well.","Thank you, Sergeant.","Okay.","Moving on."][Math.floor(Math.random()*4)]);
+  PS.i++;
+  if(PS.i<PS.items.length) askCurrent(); else boardDebrief();
+}
+async function boardDebrief(){
+  const ps=PS;
+  pbar.style.width="100%";
+  bubble("them","Board President · Sergeant Major","That concludes the board. Wait outside while the board deliberates.");
+  setComposer("busy"); cbtns.innerHTML="";
+  const th=thinking("The board is deliberating");
+  const gs=await Promise.all(PS.results.map(r=>r.p));
+  if(!live(ps))return; // left during deliberation: the saved spot still holds the board
+  clearSession();
+  th.remove();
+  const pts=gs.reduce((s,g)=>s+(g?g.verdict==="correct"?1:g.verdict==="partial"?.5:0:0),0);
+  const graded=gs.filter(Boolean).length, total=PS.results.length;
+  const verdict=!graded?"The board couldn't grade your answers, so compare them with the guide below.":pts>=8?"Board-ready. Keep it sharp.":pts>=6?"Close. Tighten up the misses below.":"Keep drilling. Run Coach mode on the topics below.";
+  app.innerHTML=`<div class="checkin-banner">Board debrief</div>
+  <div><div class="score">${graded?pts:"–"}<span style="font-size:1.6rem">/${total}</span></div><p>${verdict}</p></div>
+  <div class="tip"><strong>Board courtesy.</strong> You opened ${PS.titles} of ${PS.asked} answers with the board member's title.${PS.titles<PS.asked?" Start every answer with their title, then restate the question.":" Good habit, keep it up."}</div>
+  <div class="debrief">${PS.results.map((r,i)=>{const g=gs[i],it=r.it;return `<div class="bub fb ${g?g.verdict:""}">
+    <div class="who">${g?`<span class="chip ${g.verdict}">${VLABEL[g.verdict]}</span> `:`<span class="chip">Not graded</span> `}${esc(topicOf(it).name)}</div>
+    <div class="txt"><b>${esc(it.kind==="q"?it.card.q:it.sit[1])}</b></div>
+    <div class="small">You said: ${esc(it.answers.join(" → "))}</div>
+    ${g&&g.feedback?`<div class="txt">${esc(g.feedback)}</div>`:""}
+    <div class="small"><b>Guide:</b> ${esc(refOf(it))}</div></div>`}).join("")}</div>
+  <div class="row"><button class="btn" id="again3">New board</button><button class="btn ghost" id="h">All topics</button></div>`;
+  PS.results.forEach((r,i)=>{const g=gs[i];if(g&&r.it.kind==="q"){store[r.it.card.id]=g.verdict==="correct"?Math.min(Math.max(lvl(r.it.card.id),1)+1,3):1}});save();
+  again3.onclick=startPartner; h.onclick=home; window.scrollTo(0,0);
+}
+
+// ---------- regulations ----------
+// ---------- card editor ----------
+let ED={topic:"all",q:"",open:null,adding:false};
+function editScreen(){
+  const rm=new Set(EDITS.removed);
+  const nEdit=Object.keys(EDITS.changed).filter(id=>!rm.has(id)).length, nAdd=EDITS.added.filter(c=>!rm.has(c.id)).length, nRm=EDITS.removed.length;
+  const term=ED.q.trim().toLowerCase();
+  const list=ALL.filter(c=>(ED.topic==="all"||c.t===ED.topic)&&(!term||(c.q+" "+c.a).toLowerCase().includes(term)));
+  const removed=EDITS.removed.map(id=>BASE[id]||EDITS.added.find(c=>c.id===id)).filter(Boolean).filter(c=>ED.topic==="all"||c.t===ED.topic);
+  const topicOpts=sel=>TOPICS.map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.name)}</option>`).join("");
+  app.innerHTML=`
+  <button class="back" id="quit">← All topics</button>
+  <header class="top"><div><div class="eyebrow">Your study material</div><h1>Edit Cards</h1></div></header>
+  <p class="small">Fix an answer, remove a card, or add your own. Your progress on every card stays the same. ${nEdit||nAdd||nRm?`So far: ${nEdit} edited, ${nAdd} added, ${nRm} removed.`:""}</p>
+  <div class="edbar">
+    <select id="edTopic" aria-label="Topic"><option value="all">All topics</option>${topicOpts(ED.topic)}</select>
+    <input id="edSearch" type="search" placeholder="Search questions and answers" value="${esc(ED.q)}" aria-label="Search">
+  </div>
+  ${ED.adding?`<div class="edcard editing">
+    <div class="eyebrow">New card</div>
+    <label class="eyebrow" for="newT">Topic</label><select id="newT">${topicOpts(ED.topic==="all"?"abcp":ED.topic)}</select>
+    <label class="eyebrow" for="newQ">Question</label><textarea id="newQ" rows="2"></textarea>
+    <label class="eyebrow" for="newA">Answer</label><textarea id="newA" rows="3"></textarea>
+    <p class="small" id="newErr" hidden>Add both a question and an answer.</p>
+    <div class="row"><button class="btn" id="newSave">Add card</button><button class="btn ghost" id="newCancel">Cancel</button></div>
+  </div>`:`<button class="btn" id="addBtn">Add a card</button>`}
+  <div class="eyebrow">${list.length} card${list.length===1?"":"s"}</div>
+  <div class="edlist">${list.map(c=>{const t=TOPICS.find(x=>x.id===c.t);const tag=c.custom?`<span class="chip">Added</span>`:c.edited?`<span class="chip partial">Edited</span>`:"";
+    if(ED.open===c.id) return `<div class="edcard editing" data-id="${c.id}">
+      <div class="reg">${esc(t.name)} ${tag}</div>
+      <label class="eyebrow" for="eQ">Question</label><textarea id="eQ" rows="2">${esc(c.q)}</textarea>
+      <label class="eyebrow" for="eA">Answer</label><textarea id="eA" rows="4">${esc(c.a)}</textarea>
+      <div class="row"><button class="btn" id="eSave">Save</button><button class="btn ghost" id="eCancel">Cancel</button></div>
+      <div class="row">${c.edited?`<button class="btn ghost" id="eRevert">Undo my edit</button>`:""}<button class="btn ghost danger" id="eRemove">Remove card</button></div>
+    </div>`;
+    return `<button class="edcard" data-id="${c.id}"><span class="reg">${esc(t.name)} ${tag}</span><b>${esc(c.q)}</b><span class="small">${esc(c.a)}</span></button>`}).join("")}</div>
+  ${removed.length?`<h2>Removed</h2><p class="small">These won't show up when you study. Restore one to bring it back with its old progress.</p>
+  <div class="edlist">${removed.map(c=>`<div class="edcard removed"><b>${esc(c.q)}</b><span class="small">${esc(EDITS.changed[c.id]?EDITS.changed[c.id].a:c.a)}</span><button class="btn ghost" data-restore="${c.id}">Restore</button></div>`).join("")}</div>`:""}
+  <div class="tip"><strong>Backup.</strong> Your edits are saved in this browser only. Copy a backup to keep them safe or move them to another device, and paste it here to restore.
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="bkCopy">Copy backup</button><button class="btn ghost" id="bkShow">Restore from backup</button></div>
+    <div id="bkBox" hidden style="margin-top:10px"><textarea id="bkText" rows="4" placeholder="Paste a backup here" aria-label="Backup text"></textarea><button class="btn" id="bkLoad" style="margin-top:8px">Load backup</button></div>
+    <p class="small" id="bkMsg" style="margin-top:8px"></p></div>`;
+  quit.onclick=()=>{ED.open=null;ED.adding=false;home()};
+  edTopic.onchange=()=>{ED.topic=edTopic.value;ED.open=null;editScreen()};
+  let tm;edSearch.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{ED.q=edSearch.value;ED.open=null;editScreen();const s=document.getElementById("edSearch");s.focus();s.setSelectionRange(s.value.length,s.value.length)},250)};
+  app.querySelectorAll("button.edcard").forEach(b=>b.onclick=()=>{ED.open=b.dataset.id;ED.adding=false;editScreen();const el=document.getElementById("eA");el&&el.focus()});
+  const g=id=>document.getElementById(id);
+  if(g("addBtn")) g("addBtn").onclick=()=>{ED.adding=true;ED.open=null;editScreen();g("newQ").focus()};
+  if(g("newCancel")) g("newCancel").onclick=()=>{ED.adding=false;editScreen()};
+  if(g("newSave")) g("newSave").onclick=()=>{const q=g("newQ").value.trim(),a=g("newA").value.trim();if(!q||!a){g("newErr").hidden=false;return}
+    EDITS.added.push({id:"u"+Date.now().toString(36),t:g("newT").value,q,a});saveEdits();buildAll();ED.adding=false;ED.topic=g("newT").value;editScreen()};
+  if(g("eCancel")) g("eCancel").onclick=()=>{ED.open=null;editScreen()};
+  if(g("eSave")) g("eSave").onclick=()=>{const id=ED.open,q=g("eQ").value.trim(),a=g("eA").value.trim();if(!q||!a)return;
+    const add=EDITS.added.find(c=>c.id===id);
+    if(add){add.q=q;add.a=a}
+    else{const b=BASE[id];if(b.q===q&&b.a===a)delete EDITS.changed[id];else EDITS.changed[id]={q,a}}
+    saveEdits();buildAll();ED.open=null;editScreen()};
+  if(g("eRevert")) g("eRevert").onclick=()=>{delete EDITS.changed[ED.open];saveEdits();buildAll();editScreen()};
+  if(g("eRemove")) g("eRemove").onclick=()=>{const b=g("eRemove");if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Tap again to remove";return}
+    EDITS.removed.push(ED.open);saveEdits();buildAll();ED.open=null;editScreen()};
+  app.querySelectorAll("[data-restore]").forEach(b=>b.onclick=()=>{EDITS.removed=EDITS.removed.filter(id=>id!==b.dataset.restore);saveEdits();buildAll();editScreen()});
+  bkShow.onclick=()=>{bkBox.hidden=!bkBox.hidden};
+  bkCopy.onclick=()=>{const txt=JSON.stringify({boardPrepEdits:1,...EDITS});
+    navigator.clipboard.writeText(txt).then(()=>{bkMsg.textContent="Backup copied. Paste it into a note or message to keep it."},()=>{bkBox.hidden=false;bkText.value=txt;bkText.select();bkMsg.textContent="Copy the selected text above to save your backup."})};
+  bkLoad.onclick=()=>{try{const o=JSON.parse(bkText.value);if(!o||!o.boardPrepEdits)throw 0;
+    EDITS={changed:o.changed||{},removed:o.removed||[],added:o.added||[]};saveEdits();buildAll();editScreen();bkMsg.textContent="Backup loaded."}
+    catch(e){bkMsg.textContent="That doesn't look like a Board Prep backup. Copy the whole backup text and try again."}};
+  window.scrollTo(0,0);
+}
+
+function regScreen(){
+  const p=topicPct("regs");
+  app.innerHTML=`
+  <button class="back" id="quit">← All topics</button>
+  <header class="top"><div><div class="eyebrow">Cite it at the board</div><h1>Regulations</h1></div><span class="pct">${p}%</span></header>
+  <p class="small">Know the number, the title, and what it covers. Ending an answer with “For additional guidance, I would reference…” earns credit even when your answer is partial.</p>
+  <div class="row"><button class="btn" id="rs">Study regs</button><button class="btn ghost" id="rq">Quiz regs</button></div>
+  <div class="regtable">${REGS.map(([n,t,c])=>`<div class="regrow"><span class="regnum">${esc(n)}</span><span><b>${esc(t)}</b><span class="small" style="display:block">Covers ${esc(c)}</span></span></div>`).join("")}</div>`;
+  quit.onclick=home;
+  rs.onclick=()=>startStudy(byTopic("regs"),"Regulations");
+  rq.onclick=()=>startCheck(byTopic("regs"),"Regulations quiz",true);
+  window.scrollTo(0,0);
+}
+
+// ---------- situationals ----------
+function startSit(filter){
+  S_={mode:"sit",list:shuffle(S),i:0,shown:false};renderSit();
+}
+function renderSit(){
+  const s=S_.list[S_.i], t=TOPICS.find(x=>x.id===s[0]);
+  app.innerHTML=`
+  <button class="back" id="quit">← All topics</button>
+  <div class="progress"><span class="eyebrow">Situationals</span><span class="eyebrow">${S_.i+1}/${S_.list.length}</span></div>
+  <div class="card">
+    <div class="reg">${esc(t.name)} · ${esc(t.reg)}</div>
+    <div class="q">${esc(s[1])}</div>
+    ${S_.shown?`<div class="a"><div class="eyebrow" style="margin-bottom:8px">Points to hit (suggested, check with your NCOs)</div><ul class="points">${s[2].map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`
+    :`<p class="small">Answer out loud: title, restate, what you do, who you notify, which reg.</p>`}
+  </div>
+  ${S_.shown?`<div class="row"><button class="btn ghost" id="prev">Previous</button><button class="btn" id="nx">Next scenario</button></div>`:`<button class="btn" id="show">Show points to hit</button>`}`;
+  quit.onclick=home;
+  if(S_.shown){nx.onclick=()=>{S_.i=(S_.i+1)%S_.list.length;S_.shown=false;renderSit()};prev.onclick=()=>{S_.i=(S_.i-1+S_.list.length)%S_.list.length;S_.shown=false;renderSit()}}
+  else show.onclick=()=>{S_.shown=true;renderSit()};
+}
+function showErr(msg){
+  let bar=document.getElementById("errbar");
+  if(!bar){bar=document.createElement("div");bar.id="errbar";bar.className="errbar";document.body.prepend(bar)}
+  bar.textContent="Something went wrong: "+msg+". "+AI.errHelp;
+  try{bar.scrollIntoView({block:"start"})}catch(e){}
+}
+window.addEventListener("error",e=>showErr(e.message||"unknown error"));
+window.addEventListener("unhandledrejection",e=>{const r=e.reason;if(r&&r.code==="cancelled")return;showErr((r&&(r.message||r.code))||String(r))});
+home();
+</script>
+</body>
+</html>
