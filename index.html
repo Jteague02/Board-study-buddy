@@ -920,12 +920,14 @@ function checkResults(){
 // ---------- AI grader (standalone build) ----------
 // The Study Partner and mock board call SAMPLE(prompt) for text and SAMPLE.json(prompt) for a graded answer.
 // Here those calls go to a free AI service the viewer picks in "AI grader settings".
+// Address of your Cloudflare grader (the Worker that holds the Gemini key). Leave "" to skip it.
+const GRADER_URL="https://board-study-grader.circularity-one.workers.dev";
 const AIKEY="boardprep.ai";
 let AICFG={provider:"free",geminiKey:"",geminiModel:"",url:"",key:"",model:""};
 try{Object.assign(AICFG,JSON.parse(localStorage.getItem(AIKEY)||"{}"))}catch(e){}
 const saveAI=()=>{try{localStorage.setItem(AIKEY,JSON.stringify(AICFG))}catch(e){}};
 const PROVIDERS={
-  free:{name:"Free AI, no sign-up",desc:"Works right away. Uses free public AI services, which can be slow or busy at times."},
+  free:{name:GRADER_URL?"Built-in grader (recommended)":"Free AI, no sign-up",desc:GRADER_URL?"Works right away, no sign-up or key. If it's busy, the page switches to free public AI services.":"Works right away. Uses free public AI services, which can be slow or busy at times."},
   gemini:{name:"Google Gemini, with a free key",desc:"The most dependable choice. You paste in a free key from Google AI Studio (Google account, no payment card)."},
   custom:{name:"Another AI service",desc:"Any OpenAI-compatible service, such as Groq or OpenRouter, with your own key."},
   off:{name:"Off",desc:"No AI. You see the guide's answer and grade yourself."}
@@ -976,8 +978,21 @@ async function pickModel(p){
   return p.model;
 }
 let freeStart=0;
+async function graderChat(prompt){
+  let j;
+  try{j=await http(GRADER_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt})})}
+  catch(e){if(e&&e.code==="bad_key")e={code:"http",message:"The built-in grader isn't set up for this site"};throw e}
+  const text=j&&typeof j.text==="string"?j.text:"";
+  if(!text.trim())throw {code:"http",message:"The built-in grader sent an empty answer"};
+  AI.last="the built-in grader ("+(j.model||"Gemini")+")";
+  return text;
+}
 async function freeChat(prompt){
   let worst=null;
+  if(GRADER_URL){
+    try{return await graderChat(prompt)}
+    catch(e){worst=e} // busy or down: fall through to the public services
+  }
   for(let k=0;k<FREE.length;k++){
     const idx=(freeStart+k)%FREE.length, p=FREE[idx];
     try{
@@ -1086,7 +1101,7 @@ const PERM=new Set(["not_granted"]);
 const AI={name:"The AI grader",last:"",settings:aiSettings,
   note:()=>AICFG.provider==="gemini"?"Google Gemini grades your answers, using your free key."
     :AICFG.provider==="custom"?"Your own AI service grades your answers."
-    :"A free AI service grades your answers. No sign-up needed. It can be slow when it's busy.",
+    :GRADER_URL?"The built-in grader checks your answers. No sign-up or key needed.":"A free AI service grades your answers. No sign-up needed. It can be slow when it's busy.",
   offNote:"AI grading is off, so you'll see the guide's answer and grade yourself.",
   errHelp:"Reload the page. If it keeps happening, tell the person who shared this page with you."};
 function aiErrText(e){
