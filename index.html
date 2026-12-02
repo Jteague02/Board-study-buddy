@@ -979,9 +979,13 @@ async function pickModel(p){
 }
 let freeStart=0;
 async function graderChat(prompt){
-  let j;
-  try{j=await http(GRADER_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt})})}
-  catch(e){if(e&&e.code==="bad_key")e={code:"http",message:"The built-in grader isn't set up for this site"};throw e}
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),45000);
+  let r;
+  try{r=await fetch(GRADER_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt}),signal:ctl.signal})}
+  catch(e){throw {code:"network",message:"The page couldn't reach the built-in grader. Open the grader's address in a browser: it should show \"keySet\":true"}}
+  finally{clearTimeout(timer)}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw {code:r.status===429?"rate_limited":"http",message:"The built-in grader said: "+((j&&j.error)||("error "+r.status))};
   const text=j&&typeof j.text==="string"?j.text:"";
   if(!text.trim())throw {code:"http",message:"The built-in grader sent an empty answer"};
   AI.last="the built-in grader ("+(j.model||"Gemini")+")";
@@ -990,8 +994,8 @@ async function graderChat(prompt){
 async function freeChat(prompt){
   let worst=null;
   if(GRADER_URL){
-    try{return await graderChat(prompt)}
-    catch(e){worst=e} // busy or down: fall through to the public services
+    try{const t=await graderChat(prompt);AI.graderErr="";return t}
+    catch(e){worst=e;AI.graderErr=e&&e.message||"unknown error"} // busy or down: fall through to the public services
   }
   for(let k=0;k<FREE.length;k++){
     const idx=(freeStart+k)%FREE.length, p=FREE[idx];
@@ -1098,7 +1102,7 @@ function makeSample(){
 let SAMPLE=AICFG.provider==="off"?null:makeSample();
 const aiReady=async()=>SAMPLE;
 const PERM=new Set(["not_granted"]);
-const AI={name:"The AI grader",last:"",settings:aiSettings,
+const AI={name:"The AI grader",last:"",graderErr:"",settings:aiSettings,
   note:()=>AICFG.provider==="gemini"?"Google Gemini grades your answers, using your free key."
     :AICFG.provider==="custom"?"Your own AI service grades your answers."
     :GRADER_URL?"The built-in grader checks your answers. No sign-up or key needed.":"A free AI service grades your answers. No sign-up needed. It can be slow when it's busy.",
@@ -1154,7 +1158,7 @@ function aiSettings(back){
       const r=await SAMPLE.json('Reply with only this JSON and nothing else: {"ok":true}');
       if(!g("aiMsg"))return;
       if(!r||r.ok!==true)throw {code:"bad_json"};
-      msg.className="feedback ok";msg.textContent="Working. Answered by "+AI.last+".";
+      msg.className="feedback ok";msg.textContent="Working. Answered by "+AI.last+"."+(GRADER_URL&&AICFG.provider==="free"&&AI.graderErr?" The built-in grader didn't answer. "+AI.graderErr.replace(/\.$/,"")+".":"");
     }catch(e){
       if(!g("aiMsg"))return;
       msg.className="feedback no";msg.textContent=aiErrText(e);
