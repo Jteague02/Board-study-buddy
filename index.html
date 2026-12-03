@@ -921,8 +921,10 @@ function checkResults(){
 // The Study Partner and mock board call SAMPLE(prompt) for text and SAMPLE.json(prompt) for a graded answer.
 // Here those calls go to a free AI service the viewer picks in "AI grader settings".
 // Address of your Cloudflare grader (the Worker that holds the Gemini key). Leave "" to skip it.
-// When this page is served by the Worker itself, grade through the same address.
-const GRADER_URL=/\.workers\.dev$/.test(location.hostname)?location.origin+"/grade":"https://board-study-grader.circularity-one.workers.dev/grade";
+// When the Worker serves this page (on workers.dev or a custom domain), grade through that same address,
+// so a network that allows the page also allows the grader. Elsewhere (GitHub Pages, an opened file) use the Worker's address.
+const GRADER_URL=/^https?:$/.test(location.protocol)&&!/\.github\.io$/i.test(location.hostname)&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+  ?location.origin+"/grade":"https://board-study-grader.circularity-one.workers.dev/grade";
 const AIKEY="boardprep.ai";
 let AICFG={provider:"free",geminiKey:"",geminiModel:"",url:"",key:"",model:""};
 try{Object.assign(AICFG,JSON.parse(localStorage.getItem(AIKEY)||"{}"))}catch(e){}
